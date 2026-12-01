@@ -780,14 +780,32 @@
   function bindSwatchClicks() {
     gridEl.addEventListener('click', (e) => {
       const thumb = e.target.closest('.color-thumb');
-      if (!thumb) return;
-      const card = thumb.closest('.product-card');
-      const mainImg = card?.querySelector('.product-image img');
-      const newSrc = thumb.dataset.img;
-      if (mainImg && newSrc) mainImg.src = newSrc;
+      if (thumb) {
+        const card = thumb.closest('.product-card');
+        const mainImg = card?.querySelector('.product-image img');
+        const newSrc = thumb.dataset.img;
+        if (mainImg && newSrc) mainImg.src = newSrc;
 
-      card.querySelectorAll('.color-thumb').forEach((t) => t.classList.remove('active'));
-      thumb.classList.add('active');
+        card.querySelectorAll('.color-thumb').forEach((t) => t.classList.remove('active'));
+        thumb.classList.add('active');
+        return;
+      }
+
+      // Bấm vào hình ảnh sản phẩm (trừ nút "+ Chọn nhanh") -> mở trang chi tiết
+      const imgBox = e.target.closest('.product-image');
+      if (!imgBox || e.target.closest('.btn-quick-add')) return;
+
+      const card = imgBox.closest('.product-card');
+      const productId = card?.dataset.id;
+      if (!productId) return;
+
+      const found = MOUSE_PRODUCTS.find((item) => item.id === productId);
+      if (found) {
+        try {
+          sessionStorage.setItem('pcx_preview_product', JSON.stringify(found));
+        } catch (err) {}
+      }
+      window.location.href = `product-detail.html?id=${encodeURIComponent(productId)}`;
     });
   }
 

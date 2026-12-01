@@ -1,0 +1,480 @@
+/**
+ * DỮ LIỆU SẢN PHẨM DÙNG CHUNG - PHONG CÁCH XANH (WORLDGEAR)
+ * File: js/product.js
+ * Cung cấp dữ liệu chi tiết cho product-detail.html và các trang danh mục.
+ */
+
+(function (global) {
+  'use strict';
+
+  const ALL_PRODUCTS = [
+    {
+      id: 'mouse-01',
+      category: 'mouse',
+      categoryName: 'Chuột Gaming',
+      categoryUrl: 'mousecategory.html',
+      name: 'Scyrox V6 8K Wireless',
+      brand: 'Scyrox',
+      subtitle: 'Chuột gaming không dây siêu nhẹ 40g, tặng kèm sẵn Dongle 8K',
+      weight: 40,
+      weightGroup: 'ultra',
+      form: 'sym',
+      grips: ['claw', 'fingertip'],
+      connection: 'wireless-8k',
+      price: 1550000,
+      oldPrice: null,
+      rating: '5.0',
+      reviewCount: 24,
+      isNew: true,
+      badge: 'Mới',
+      badgeType: 'new',
+      specBadge: '40g · 8K',
+      specs: ['PAW3950', 'Đối xứng', 'Kèm Dongle 8K'],
+      status: 'Sẵn hàng',
+      image: 'product/Mouse/scyrox v6/chu-t-khong-day-sieu-nh-scyrox-v6-di-kem-dongle-8k-42603647893749.webp',
+      colors: [
+        {
+          label: 'Trắng',
+          hex: '#f3f4f6',
+          img: 'product/Mouse/scyrox v6/chu-t-khong-day-sieu-nh-scyrox-v6-di-kem-dongle-8k-42603647893749.webp'
+        }
+      ],
+      gallery: [
+        'product/Mouse/scyrox v6/chu-t-khong-day-sieu-nh-scyrox-v6-di-kem-dongle-8k-42603647893749.webp'
+      ],
+      highlights: [
+        'Trọng lượng siêu nhẹ chỉ 40g giúp vẩy chuột nhanh và ít mỏi cổ tay',
+        'Cảm biến flagship PixArt PAW3950 theo dõi chính xác trên mọi bề mặt',
+        'Tặng kèm sẵn Dongle 8000Hz trong hộp, không cần mua rời',
+        'Switch Omron Optical phản hồi tức thì, loại bỏ hiện tượng double-click'
+      ],
+      tagline: 'Siêu nhẹ 40g, tự do trong từng chuyển động',
+      taglineDesc: 'Scyrox V6 8K Wireless sở hữu form đối xứng cân bằng cùng lớp phủ mịn bám tay, tối ưu cho game thủ FPS sử dụng kiểu cầm Claw hoặc Fingertip.',
+      detailSpecs: [
+        { label: 'Trọng lượng', value: '40g (±2g)' },
+        { label: 'Cảm biến', value: 'PixArt PAW3950 (30.000 DPI)' },
+        { label: 'Polling Rate', value: '8000Hz (Kèm Dongle 8K)' },
+        { label: 'Switch chính', value: 'Omron Optical' },
+        { label: 'Kiểu dáng', value: 'Đối xứng (Claw / Fingertip)' },
+        { label: 'Kết nối', value: 'Không dây 2.4GHz / Cáp USB-C' },
+        { label: 'Bảo hành', value: '12 tháng chính hãng' }
+      ],
+      keyMetrics: [
+        { value: '40g', label: 'Trọng lượng siêu nhẹ' },
+        { value: 'PAW3950', label: 'Cảm biến cao cấp' },
+        { value: '8000Hz', label: 'Tần số phản hồi' }
+      ],
+      featureBlocks: [
+        {
+          title: 'Cảm biến PAW3950 - Theo sát mọi chuyển động',
+          desc: 'Trang bị cảm biến quang học PixArt PAW3950 hàng đầu với khả năng tracking mượt mà, độ trễ gần như bằng 0 ngay cả khi flick chuột ở tốc độ cao.',
+          image: 'product/Mouse/scyrox v6/chu-t-khong-day-sieu-nh-scyrox-v6-di-kem-dongle-8k-42603647893749.webp'
+        },
+        {
+          title: 'Polling Rate 8000Hz - Phản hồi tức thì',
+          desc: 'Đầu thu 8K đi kèm sẵn trong hộp truyền tín hiệu nhanh gấp 8 lần chuột không dây thông thường, cho chuyển động con trỏ mượt mà trên màn hình tần số quét cao.',
+          image: 'img/submenu/pulsar-jinggg-x-2800px.webp'
+        }
+      ],
+      relatedIds: ['mouse-02', 'mouse-03', 'mouse-04', 'mouse-08']
+    },
+    {
+      id: 'mouse-02',
+      category: 'mouse',
+      categoryName: 'Chuột Gaming',
+      categoryUrl: 'mousecategory.html',
+      name: 'Razer Viper V4 Pro',
+      brand: 'Razer',
+      subtitle: 'Chuột esports không dây đối xứng chuẩn thi đấu chuyên nghiệp',
+      weight: 54,
+      weightGroup: 'light',
+      form: 'sym',
+      grips: ['claw', 'palm'],
+      connection: 'wireless-8k',
+      price: 3690000,
+      oldPrice: 4100000,
+      rating: '4.9',
+      reviewCount: 41,
+      isNew: true,
+      badge: '-10%',
+      badgeType: 'sale',
+      specBadge: '54g · 8K',
+      specs: ['Focus Pro 35K', 'Đối xứng', '8000Hz'],
+      status: 'Sẵn hàng',
+      image: 'product/Mouse/Razer/v4 pro/razer-viper-v4-pro-chu-t-khong-day-d-i-x-ng-8khz-1229087475.webp',
+      colors: [
+        {
+          label: 'Đen',
+          hex: '#111827',
+          img: 'product/Mouse/Razer/v4 pro/razer-viper-v4-pro-chu-t-khong-day-d-i-x-ng-8khz-1229087475.webp'
+        },
+        {
+          label: 'Trắng',
+          hex: '#f3f4f6',
+          img: 'product/Mouse/Razer/v4 pro/razer-viper-v4-pro-chu-t-khong-day-d-i-x-ng-8khz-1229087485.webp'
+        }
+      ],
+      gallery: [
+        'product/Mouse/Razer/v4 pro/razer-viper-v4-pro-chu-t-khong-day-d-i-x-ng-8khz-1229087475.webp',
+        'product/Mouse/Razer/v4 pro/razer-viper-v4-pro-chu-t-khong-day-d-i-x-ng-8khz-1229087485.webp'
+      ],
+      highlights: [
+        'Trọng lượng 54g cân bằng hoàn hảo không đục lỗ vỏ',
+        'Cảm biến Razer Focus Pro 35K Gen-2 độ chính xác 99.8%',
+        'Công nghệ không dây HyperPolling 8000Hz siêu ổn định',
+        'Switch quang học Razer Gen-3 tuổi thọ 90 triệu lần nhấn'
+      ],
+      tagline: 'Chuẩn mực mới cho đấu trường Esports',
+      taglineDesc: 'Được tinh chỉnh cùng các tuyển thủ hàng đầu thế giới, Viper V4 Pro mang lại sự ổn định tuyệt đối ở mọi mức DPI và tốc độ vẩy.',
+      detailSpecs: [
+        { label: 'Trọng lượng', value: '54g' },
+        { label: 'Cảm biến', value: 'Razer Focus Pro 35K Gen-2' },
+        { label: 'Polling Rate', value: '8000Hz Wireless' },
+        { label: 'Switch chính', value: 'Razer Optical Gen-3' },
+        { label: 'Thời lượng pin', value: 'Lên đến 95 giờ (1000Hz)' },
+        { label: 'Bảo hành', value: '24 tháng chính hãng' }
+      ],
+      keyMetrics: [
+        { value: '54g', label: 'Thiết kế nguyên khối' },
+        { value: '95h', label: 'Thời lượng pin tối đa' },
+        { value: '8000Hz', label: 'HyperPolling Wireless' }
+      ],
+      featureBlocks: [
+        {
+          title: 'Focus Pro 35K - Theo dõi trên mọi bề mặt',
+          desc: 'Cảm biến thế hệ mới hỗ trợ tinh chỉnh từng 1 DPI và hoạt động mượt mà ngay cả trên bề mặt lót chuột kính.',
+          image: 'product/Mouse/Razer/v4 pro/razer-viper-v4-pro-chu-t-khong-day-d-i-x-ng-8khz-1229087475.webp'
+        },
+        {
+          title: 'Lớp phủ mượt bám tay khi thi đấu cường độ cao',
+          desc: 'Bề mặt hoàn thiện nhám mịn giúp giữ chắc form tay trong những pha xử lý căng thẳng.',
+          image: 'product/Mouse/Razer/v4 pro/razer-viper-v4-pro-chu-t-khong-day-d-i-x-ng-8khz-1229087485.webp'
+        }
+      ],
+      relatedIds: ['mouse-01', 'mouse-03', 'mouse-04', 'mouse-07']
+    },
+    {
+      id: 'mouse-03',
+      category: 'mouse',
+      categoryName: 'Chuột Gaming',
+      categoryUrl: 'mousecategory.html',
+      name: 'Pulsar X2H Jinggg Edition',
+      brand: 'Pulsar',
+      subtitle: 'Phiên bản giới hạn tối ưu cho kiểu cầm Claw Grip',
+      weight: 47,
+      weightGroup: 'light',
+      form: 'sym',
+      grips: ['claw'],
+      connection: 'wireless-8k',
+      price: 2790000,
+      oldPrice: null,
+      rating: '5.0',
+      reviewCount: 19,
+      isNew: true,
+      badge: 'PRO Series',
+      badgeType: 'new',
+      specBadge: '47g · 8K',
+      specs: ['XS-1 Sensor', 'Lưng cao', '8K Ready'],
+      status: 'Sẵn hàng',
+      image: 'img/submenu/pulsar-jinggg-x-2800px.webp',
+      colors: [
+        { label: 'Jinggg Edition', hex: '#ef4444', img: 'img/submenu/pulsar-jinggg-x-2800px.webp' }
+      ],
+      gallery: ['img/submenu/pulsar-jinggg-x-2800px.webp'],
+      highlights: [
+        'Phiên bản hợp tác đặc biệt cùng tuyển thủ Valorant Jinggg',
+        'Phần lưng gù cao hỗ trợ điểm tựa lòng bàn tay khi cầm Claw',
+        'Cảm biến độc quyền Pulsar XS-1 hỗ trợ 8000Hz'
+      ],
+      tagline: 'Thiết kế lưng cao cho những pha Entry sắc bén',
+      taglineDesc: 'X2H Jinggg Edition kết hợp phần eo thon gọn và gù lưng cao giúp khóa tay chắc chắn khi aim.',
+      detailSpecs: [
+        { label: 'Trọng lượng', value: '47g' },
+        { label: 'Cảm biến', value: 'Pulsar XS-1 (32.000 DPI)' },
+        { label: 'Polling Rate', value: 'Hỗ trợ 8000Hz' },
+        { label: 'Kiểu cầm tối ưu', value: 'Claw Grip' },
+        { label: 'Bảo hành', value: '24 tháng chính hãng' }
+      ],
+      keyMetrics: [
+        { value: '47g', label: 'Trọng lượng cân bằng' },
+        { value: '32.000', label: 'DPI tối đa XS-1' },
+        { value: '8000Hz', label: 'Tương thích Dongle 8K' }
+      ],
+      relatedIds: ['mouse-01', 'mouse-02', 'mouse-09', 'mouse-04']
+    },
+    {
+      id: 'mouse-04',
+      category: 'mouse',
+      categoryName: 'Chuột Gaming',
+      categoryUrl: 'mousecategory.html',
+      name: 'WLmouse Beast G Silver',
+      brand: 'WLmouse',
+      subtitle: 'Khung hợp kim Magie siêu nhẹ 39g bền bỉ',
+      weight: 39,
+      weightGroup: 'ultra',
+      form: 'sym',
+      grips: ['claw', 'fingertip'],
+      connection: 'wireless-8k',
+      price: 3250000,
+      oldPrice: null,
+      rating: '4.9',
+      reviewCount: 15,
+      isNew: true,
+      badge: 'Magie',
+      badgeType: 'new',
+      specBadge: '39g · Magie',
+      specs: ['PAW3950 HS', 'Magnesium', '8K Wireless'],
+      status: 'Sẵn hàng',
+      image: 'img/submenu/Wlmouse-Beast-G-Silver-2800px.webp',
+      colors: [
+        { label: 'Bạc', hex: '#cbd5e1', img: 'img/submenu/Wlmouse-Beast-G-Silver-2800px.webp' }
+      ],
+      gallery: ['img/submenu/Wlmouse-Beast-G-Silver-2800px.webp'],
+      highlights: [
+        'Khung hợp kim Magie cao cấp chỉ nặng 39g nhưng cực kỳ cứng cáp',
+        'Kèm sẵn Dongle 8K thiết kế riêng ấn tượng',
+        'Cảm biến PAW3950 HS tùy biến hiệu năng cao'
+      ],
+      tagline: 'Nhẹ như không, cứng cáp từ hợp kim Magie',
+      taglineDesc: 'Sự kết hợp giữa gia công CNC chính xác và vật liệu Magie giúp Beast G đạt trọng lượng mơ ước 39g mà không bị ọp ẹp.',
+      detailSpecs: [
+        { label: 'Trọng lượng', value: '39g' },
+        { label: 'Chất liệu vỏ', value: 'Hợp kim Magie CNC' },
+        { label: 'Cảm biến', value: 'PAW3950 HS' },
+        { label: 'Polling Rate', value: '8000Hz Wireless' },
+        { label: 'Bảo hành', value: '12 tháng chính hãng' }
+      ],
+      keyMetrics: [
+        { value: '39g', label: 'Vỏ Magie siêu nhẹ' },
+        { value: 'PAW3950', label: 'Cảm biến Flagship' },
+        { value: '8000Hz', label: 'Kết nối không dây' }
+      ],
+      relatedIds: ['mouse-01', 'mouse-02', 'mouse-03', 'mouse-10']
+    },
+    {
+      id: 'mouse-07',
+      category: 'mouse',
+      categoryName: 'Chuột Gaming',
+      categoryUrl: 'mousecategory.html',
+      name: 'Lamzu Thorn V2 Wireless',
+      brand: 'Lamzu',
+      subtitle: 'Chuột công thái học siêu nhẹ ôm tay 8KHz',
+      weight: 52,
+      weightGroup: 'light',
+      form: 'ergo',
+      grips: ['palm', 'claw'],
+      connection: 'wireless-8k',
+      price: 2390000,
+      oldPrice: null,
+      rating: '4.9',
+      reviewCount: 28,
+      isNew: true,
+      badge: 'Mới',
+      badgeType: 'new',
+      specBadge: '52g · Ergo',
+      specs: ['PAW3950', 'Công thái học', 'Pin 80h'],
+      status: 'Sẵn hàng',
+      image: 'img/hero/Lamzu_Thorn_v2_2800px.webp',
+      colors: [
+        { label: 'Đen', hex: '#1f2937', img: 'img/hero/Lamzu_Thorn_v2_2800px.webp' }
+      ],
+      gallery: ['img/hero/Lamzu_Thorn_v2_2800px.webp'],
+      highlights: [
+        'Dáng công thái học ôm trọn lòng bàn tay cho người thuận tay phải',
+        'Trọng lượng 52g nhẹ vượt trội trong phân khúc chuột Ergo',
+        'Pin dùng lên tới 80 giờ liên tục ở chế độ 1000Hz'
+      ],
+      tagline: 'Công thái học nhẹ nhàng, chơi game cả ngày không mỏi',
+      taglineDesc: 'Lamzu Thorn V2 nâng cấp cảm biến PAW3950 và kết cấu vỏ chắc chắn hơn, phù hợp cả Palm Grip lẫn Relaxed Claw.',
+      detailSpecs: [
+        { label: 'Trọng lượng', value: '52g' },
+        { label: 'Form chuột', value: 'Công thái học (Tay phải)' },
+        { label: 'Cảm biến', value: 'PixArt PAW3950' },
+        { label: 'Thời lượng pin', value: '80 giờ' },
+        { label: 'Bảo hành', value: '12 tháng chính hãng' }
+      ],
+      keyMetrics: [
+        { value: '52g', label: 'Chuột Ergo siêu nhẹ' },
+        { value: '80h', label: 'Thời lượng pin' },
+        { value: '8000Hz', label: 'Hỗ trợ Polling cao' }
+      ],
+      relatedIds: ['mouse-02', 'mouse-01', 'mouse-08', 'mouse-04']
+    },
+    {
+      id: 'mouse-08',
+      category: 'mouse',
+      categoryName: 'Chuột Gaming',
+      categoryUrl: 'mousecategory.html',
+      name: 'RAWM Leviathan V4 GT',
+      brand: 'RAWM',
+      subtitle: 'Chuột gaming đối xứng giá tốt 8KHz',
+      weight: 44,
+      weightGroup: 'ultra',
+      form: 'sym',
+      grips: ['claw', 'fingertip'],
+      connection: 'wireless-8k',
+      price: 1390000,
+      oldPrice: 1590000,
+      rating: '4.8',
+      reviewCount: 33,
+      isNew: true,
+      badge: '-13%',
+      badgeType: 'sale',
+      specBadge: '44g · 8K',
+      specs: ['PAW3950', 'Hot-swap Switch', '8K Wireless'],
+      status: 'Sẵn hàng',
+      image: 'img/hero/RAWM-Lev-v4-gt-2800px.webp',
+      colors: [
+        { label: 'Đen', hex: '#111827', img: 'img/hero/RAWM-Lev-v4-gt-2800px.webp' }
+      ],
+      gallery: ['img/hero/RAWM-Lev-v4-gt-2800px.webp'],
+      highlights: [
+        'Hỗ trợ Hot-swap thay nhanh switch chuột không cần hàn',
+        'Trọng lượng 44g cùng cảm biến PAW3950 trong tầm giá dễ tiếp cận',
+        'Tương thích kết nối 8K Wireless mượt mà'
+      ],
+      tagline: 'Hiệu năng flagship trong tầm giá dễ tiếp cận',
+      taglineDesc: 'RAWM Leviathan V4 GT nổi bật với khả năng thay switch nóng tiện lợi và cảm giác bấm giòn, phản hồi nhanh.',
+      detailSpecs: [
+        { label: 'Trọng lượng', value: '44g' },
+        { label: 'Cảm biến', value: 'PixArt PAW3950' },
+        { label: 'Tính năng đặc biệt', value: 'Hot-swap Switch' },
+        { label: 'Polling Rate', value: '8000Hz Wireless' },
+        { label: 'Bảo hành', value: '12 tháng chính hãng' }
+      ],
+      keyMetrics: [
+        { value: '44g', label: 'Trọng lượng nhẹ' },
+        { value: 'Hot-swap', label: 'Thay switch dễ dàng' },
+        { value: '8000Hz', label: 'Tần số phản hồi' }
+      ],
+      relatedIds: ['mouse-01', 'mouse-02', 'mouse-07', 'mouse-03']
+    },
+    {
+      id: 'mouse-09',
+      category: 'mouse',
+      categoryName: 'Chuột Gaming',
+      categoryUrl: 'mousecategory.html',
+      name: 'Pulsar x Yuki Aim X2H',
+      brand: 'Pulsar',
+      subtitle: 'Phiên bản collab Yuki Aim độc quyền',
+      weight: 49,
+      weightGroup: 'light',
+      form: 'sym',
+      grips: ['claw'],
+      connection: 'wireless-4k',
+      price: 3150000,
+      oldPrice: null,
+      rating: '5.0',
+      reviewCount: 12,
+      isNew: true,
+      badge: 'Limited',
+      badgeType: 'new',
+      specBadge: '49g · 4K',
+      specs: ['PAW3395', 'Superglide', '4K Dongle'],
+      status: 'Sẵn hàng',
+      image: 'img/hero/yuki-aim-pulsar-2800px.webp',
+      colors: [
+        { label: 'Yuki Aim', hex: '#e5e7eb', img: 'img/hero/yuki-aim-pulsar-2800px.webp' }
+      ],
+      gallery: ['img/hero/yuki-aim-pulsar-2800px.webp'],
+      highlights: [
+        'Họa tiết Yuki Aim sưu tầm giới hạn số lượng',
+        'Trang bị sẵn feet kính Superglide lướt cực mượt',
+        'Kèm Dongle 4K đồng bộ họa tiết trong hộp'
+      ],
+      tagline: 'Phiên bản sưu tầm giới hạn cho cộng đồng FPS',
+      taglineDesc: 'Sự kết hợp giữa thiết kế X2H trứ danh và nghệ thuật đặc trưng từ Yuki Aim.',
+      detailSpecs: [
+        { label: 'Trọng lượng', value: '49g' },
+        { label: 'Cảm biến', value: 'PixArt PAW3395' },
+        { label: 'Feet chuột', value: 'Pulsar Superglide Glass' },
+        { label: 'Polling Rate', value: '4000Hz (Kèm Dongle)' },
+        { label: 'Bảo hành', value: '24 tháng chính hãng' }
+      ],
+      keyMetrics: [
+        { value: '49g', label: 'Trọng lượng nhẹ' },
+        { value: 'Superglide', label: 'Feet kính mặc định' },
+        { value: '4000Hz', label: 'Kết nối không dây' }
+      ],
+      relatedIds: ['mouse-03', 'mouse-01', 'mouse-02', 'mouse-04']
+    },
+    {
+      id: 'mouse-10',
+      category: 'mouse',
+      categoryName: 'Chuột Gaming',
+      categoryUrl: 'mousecategory.html',
+      name: 'WLmouse Beast X Max 8K',
+      brand: 'WLmouse',
+      subtitle: 'Form lớn khung Magie cho tay trung - to',
+      weight: 42,
+      weightGroup: 'ultra',
+      form: 'sym',
+      grips: ['palm', 'claw'],
+      connection: 'wireless-8k',
+      price: 3490000,
+      oldPrice: null,
+      rating: '4.9',
+      reviewCount: 18,
+      isNew: false,
+      badge: null,
+      badgeType: null,
+      specBadge: '42g · Magie',
+      specs: ['PAW3950 HS', 'Size L', '8K Dongle'],
+      status: 'Sẵn hàng',
+      image: 'img/Banner/Wlmouse-ma-gic-1200px.webp',
+      colors: [
+        { label: 'Magic Silver', hex: '#94a3b8', img: 'img/Banner/Wlmouse-ma-gic-1200px.webp' }
+      ],
+      gallery: ['img/Banner/Wlmouse-ma-gic-1200px.webp'],
+      highlights: [
+        'Kích thước Size L thoải mái cho người có bàn tay lớn',
+        'Khung Magie siêu nhẹ chỉ 42g',
+        'Cảm biến PAW3950 HS & Dongle 8K đi kèm'
+      ],
+      tagline: 'Form lớn thoải mái, nhẹ chỉ 42g',
+      taglineDesc: 'Dành riêng cho game thủ tay to yêu thích cảm giác cầm chắc chắn nhưng vẫn siêu nhẹ.',
+      detailSpecs: [
+        { label: 'Trọng lượng', value: '42g' },
+        { label: 'Kích thước', value: 'Size L (Tay trung - to)' },
+        { label: 'Cảm biến', value: 'PAW3950 HS' },
+        { label: 'Polling Rate', value: '8000Hz Wireless' },
+        { label: 'Bảo hành', value: '12 tháng chính hãng' }
+      ],
+      keyMetrics: [
+        { value: '42g', label: 'Khung Magie Size L' },
+        { value: 'PAW3950', label: 'Cảm biến cao cấp' },
+        { value: '8000Hz', label: 'Kèm Dongle 8K' }
+      ],
+      relatedIds: ['mouse-04', 'mouse-02', 'mouse-01', 'mouse-07']
+    }
+  ];
+
+  /**
+   * Tìm sản phẩm theo ID (mặc định trả về sản phẩm đầu tiên nếu không truyền id)
+   */
+  function getProductById(id) {
+    if (!id) return ALL_PRODUCTS[0] || null;
+    return ALL_PRODUCTS.find((item) => item.id === id) || null;
+  }
+
+  /**
+   * Lấy danh sách sản phẩm liên quan
+   */
+  function getRelatedProducts(product, limit) {
+    const count = limit || 4;
+    if (!product) return ALL_PRODUCTS.slice(0, count);
+
+    if (Array.isArray(product.relatedIds) && product.relatedIds.length > 0) {
+      const matched = product.relatedIds
+        .map((relId) => ALL_PRODUCTS.find((item) => item.id === relId))
+        .filter(Boolean);
+      if (matched.length > 0) return matched.slice(0, count);
+    }
+
+    return ALL_PRODUCTS.filter((item) => item.id !== product.id).slice(0, count);
+  }
+
+  global.ALL_PRODUCTS = ALL_PRODUCTS;
+  global.getProductById = getProductById;
+  global.getRelatedProducts = getRelatedProducts;
+})(window);

@@ -96,3 +96,54 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// Điều hướng sang trang chi tiết khi bấm vào hình ảnh sản phẩm ở trang chủ
+document.addEventListener('DOMContentLoaded', () => {
+  const INDEX_PRODUCT_ALIAS = {
+    'bc-02': 'mouse-01', // Scyrox V6
+    'mv-03': 'mouse-02'  // Razer Viper V4 Pro
+  };
+
+  document.querySelectorAll('.product-card .product-image').forEach((imgBox) => {
+    const imgEl = imgBox.querySelector('img');
+    if (imgEl) imgEl.style.cursor = 'pointer';
+
+    imgBox.addEventListener('click', (e) => {
+      if (e.target.closest('.btn-quick-add')) return;
+
+      const card = imgBox.closest('.product-card');
+      if (!card) return;
+
+      const rawId = card.dataset.id || '';
+      const targetId = INDEX_PRODUCT_ALIAS[rawId] || rawId;
+      if (!targetId) return;
+
+      if (!INDEX_PRODUCT_ALIAS[rawId]) {
+        const quickBtn = card.querySelector('.btn-quick-add');
+        const name = card.querySelector('.product-name')?.textContent?.trim() || 'Sản phẩm Gaming Gear';
+        const price = Number(quickBtn?.dataset.price) || 0;
+        const image = imgEl?.getAttribute('src') || '';
+        const subtitles = Array.from(card.querySelectorAll('.product-subtext'))
+          .map((el) => el.textContent.trim())
+          .filter(Boolean);
+
+        try {
+          sessionStorage.setItem(
+            'pcx_preview_product',
+            JSON.stringify({
+              id: targetId,
+              name,
+              brand: name.split(' ')[0] || 'WorldGear',
+              subtitle: subtitles.join(' · '),
+              price,
+              image,
+              status: 'Sẵn hàng'
+            })
+          );
+        } catch (err) {}
+      }
+
+      window.location.href = `product-detail.html?id=${encodeURIComponent(targetId)}`;
+    });
+  });
+});
