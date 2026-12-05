@@ -462,6 +462,16 @@
   });
 
   // ===================== LỌC & SẮP XẾP =====================
+  function normalizeSearchText(str) {
+    return String(str || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/Đ/g, 'D')
+      .toLowerCase()
+      .trim();
+  }
+
   function getFilteredProducts() {
     let list = MOUSE_PRODUCTS.filter((p) => {
       if (state.brands.length && !state.brands.includes(p.brand)) return false;
@@ -475,9 +485,9 @@
       if (state.priceRange === 'over-3m' && p.price <= 3000000) return false;
 
       if (state.search) {
-        const q = state.search.toLowerCase();
-        const hay = `${p.name} ${p.brand} ${p.subtitle} ${p.specs.join(' ')}`.toLowerCase();
-        if (!hay.includes(q)) return false;
+        const q = normalizeSearchText(state.search);
+        const name = normalizeSearchText(p.name);
+        if (!name.includes(q)) return false;
       }
 
       return true;
@@ -770,6 +780,13 @@
   function bindSearchInput() {
     const searchInput = document.querySelector('.search-box input');
     if (!searchInput) return;
+
+    const urlQuery = new URLSearchParams(window.location.search).get('q');
+    if (urlQuery && urlQuery.trim()) {
+      state.search = urlQuery.trim();
+      searchInput.value = state.search;
+    }
+
     searchInput.addEventListener('input', (e) => {
       state.search = e.target.value.trim();
       state.currentPage = 1;

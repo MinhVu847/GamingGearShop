@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài viết - Góc Game Thủ | Phong Cách Xanh</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/category.css">
+  <link rel="stylesheet" href="css/articles.css">
+</head>
+<body class="articles-body">
+
+  <!-- Thanh thông báo trên cùng -->
+  <div class="top-bar">BẢO HÀNH GỌN, XỬ NHANH</div>
+
+  <!-- Header, thanh điều hướng -->
+  <header class="header articles-header-nav">
+    <a href="index.html" class="logo">
+      <i class="fa-solid fa-leaf"></i>
+      <span>Phong Cách Xanh</span>
+    </a>
+
+    <nav>
+      <ul class="nav-links">
+        <!-- 1. MEGA MENU GAMING GEAR -->
+        <li class="has-mega-menu">
+          <a href="mousecategory.html">Gaming Gear <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
+
+          <div class="mega-menu">
+            <div class="mega-menu-inner">
+              <div class="mega-categories">
+                <div class="mega-header">
+                  <h2>Gaming Gear</h2>
+                  <a href="mousecategory.html" class="view-all">Xem tất cả Gaming Gear &rsaquo;</a>
+                </div>
+
+                <div class="mega-grid">
+                  <div class="mega-col">
+                    <h4>Chuột Gaming</h4>
+                    <ul>
+                      <li><a href="mousecategory.html">Chuột Không Dây</a></li>
+                      <li><a href="mousecategory.html">Chuột Siêu Nhẹ</a></li>
+                      <li><a href="mousecategory.html">Chuột Có Dây</a></li>
+                    </ul>
+                    <h4>Phụ Kiện Chuột</h4>
+                    <ul>
+                      <li><a href="#">Feet chuột</a></li>
+                      <li><a href="#">Grip tape</a></li>
+                      <li><a href="#">Bao tay chơi game</a></li>
+                      <li><a href="#">Aero Mod</a></li>
+                      <li><a href="#">Dongle</a></li>
+                      <li><a href="#">Tất cả phụ kiện chuột</a></li>
+                    </ul>
+                  </div>
+
+                  <div class="mega-col">
+                    <h4>Bàn Phím</h4>
+                    <ul>
+                      <li><a href="#">Bàn phím HE</a></li>
+                      <li><a href="#">Bàn phím cơ</a></li>
+                      <li><a href="#">Bàn phím không dây</a></li>
+                    </ul>
+                    <h4>Phụ Kiện Phím</h4>
+                    <ul>
+                      <li><a href="#">Kê tay</a></li>
+                      <li><a href="#">Keycap</a></li>
+                      <li><a href="#">Switch bàn phím</a></li>
+                      <li><a href="#">Tất cả phụ kiện phím</a></li>
+                    </ul>
+                  </div>
+
+                  <div class="mega-col">
+                    <h4>Lót Chuột</h4>
+                    <ul>
+                      <li><a href="#">Lót chuột vải</a></li>
+                      <li><a href="#">Lót chuột kính</a></li>
+                      <li><a href="#">Lót chuột Cerapad</a></li>
+                    </ul>
+                    <h4>Setup</h4>
+                    <ul>
+                      <li><a href="#">Ghế công thái học</a></li>
+                      <li><a href="#">Phụ kiện công thái học</a></li>
+                      <li><a href="#">Arm màn hình</a></li>
+                      <li><a href="#">Bàn nâng hạ</a></li>
+                    </ul>
+                  </div>
+
+                  <div class="mega-col">
+                    <h4>Tai Nghe</h4>
+                    <ul>
+                      <li><a href="#">Tai nghe gaming</a></li>
+                      <li><a href="#">Soundcard</a></li>
+                    </ul>
+                    <h4>Khuyến Mãi</h4>
+                    <ul>
+                      <li><a href="#">Khuyến mãi</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mega-banners">
+                <div class="banner-card banner-large">
+                  <img src="img/submenu/Wooting-2800px.webp" alt="Wooting Keyboard">
+                  <span class="banner-tag">Wooting</span>
+                </div>
+                <div class="banner-group">
+                  <div class="banner-card banner-small">
+                    <img src="img/submenu/pulsar-jinggg-x-2800px.webp" alt="Pulsar PRO Series">
+                    <span class="banner-tag">Pulsar PRO Series</span>
+                  </div>
+                  <div class="banner-card banner-small">
+                    <img src="img/submenu/Wlmouse-Beast-G-Silver-2800px.webp" alt="WLmouse Beast G">
+                    <span class="banner-tag">WLmouse Beast G</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <!-- 2. DROPDOWN MENU OFFICE GEAR -->
+        <li class="has-dropdown">
+          <a href="#">Office Gear <i class="fa-solid fa-chevron-down nav-arrow"></i></a>
+          <ul class="dropdown-menu">
+            <li><a href="#">Bàn phím văn phòng</a></li>
+            <li class="has-submenu">
+              <a href="#" class="active-item">Setup công thái học <i class="fa-solid fa-chevron-right sub-arrow"></i></a>
+              <ul class="submenu">
+                <li><a href="#">Ghế công thái học</a></li>
+                <li><a href="#">Phụ kiện công thái học</a></li>
+                <li><a href="#">Arm màn hình</a></li>
+                <li><a href="#">Bàn nâng hạ</a></li>
+              </ul>
+            </li>
+            <li><a href="#">Thiết bị cân màu</a></li>
+            <li><a href="#">Chuột văn phòng</a></li>
+          </ul>
+        </li>
+
+        <li><a href="articles.html" class="active">Góc Game Thủ</a></li>
+        <li><a href="lienhe.html">Liên Hệ</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <div class="search-box">
+        <input type="text" placeholder="Tìm chuột, bàn phím...">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+      <div class="header-icon" id="userAccountBtn" title="Tài khoản">
+        <i class="fa-regular fa-user"></i>
+      </div>
+      <div class="header-icon cart-icon-btn" id="cartIconBtn" title="Xem giỏ hàng">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== NỘI DUNG TRANG DANH SÁCH BÀI VIẾT ==================== -->
+  <main class="articles-page-main">
+    <div class="articles-page-container">
+      <div class="articles-breadcrumb">Bài viết</div>
+
+      <!-- Bài viết nổi bật (Featured Hero Card) -->
+      <a href="#" class="featured-article-card">
+        <div class="featured-article-media">
+          <img src="img/Articles/lot-chuot-gaming.webp" alt="Lót Chuột Chơi Game Khác Gì Lót Chuột Văn Phòng?">
+        </div>
+        <div class="featured-article-content">
+          <span class="featured-badge">Bài nổi bật</span>
+          <h1 class="featured-article-title">Lót Chuột Chơi Game Khác Gì Lót Chuột Văn Phòng? Đừng Nghĩ "Loại Nào Cũng Như Nhau"</h1>
+          <p class="featured-article-excerpt">Nhiều bạn đã sắm một con chuột gaming xịn sò, cảm biến đỉnh cao, giá cả triệu bạc nhưng lại đặt...</p>
+          <div class="featured-article-meta">
+            <span>4 phút đọc</span>
+            <span class="meta-dot">&bull;</span>
+            <span><i class="fa-regular fa-calendar"></i> 20 Thg 3, 2026</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Lưới 3 cột danh sách bài viết -->
+      <div class="articles-list-grid">
+
+        <!-- Bài 1 -->
+        <a href="#" class="article-list-card">
+          <div class="article-list-thumb">
+            <img src="img/Articles/Kyomi-jane.webp" alt="Tại Sao Lót Chuột Kính Cần Sử Dụng Feet Chuột Mới?">
+          </div>
+          <h2 class="article-list-title">Tại Sao Lót Chuột Kính Cần Sử Dụng Feet Chuột Mới?</h2>
+          <p class="article-list-excerpt">Lót chuột kính mang lại trải nghiệm di chuột theo suốt nhờ bề mặt cứng, độ ma sát thấp và khả năng duy trì tốc độ di chuyển...</p>
+          <div class="article-list-meta">
+            <span>5 phút đọc</span>
+            <span>&bull;</span>
+            <span><i class="fa-regular fa-calendar"></i> 3 Thg 11, 2025</span>
+          </div>
+        </a>
+
+        <!-- Bài 2 -->
+        <a href="#" class="article-list-card">
+          <div class="article-list-thumb">
+            <img src="img/Articles/wlmouse-huan-iem-tai-nghe-in-ear-ch-i-game-co-mic-9-driver-1213251568.webp" alt="Tai nghe IEM chơi game là gì? Chọn WLmouse YU hay HUAN?">
+          </div>
+          <h2 class="article-list-title">Tai nghe IEM chơi game là gì? Chọn WLmouse YU hay HUAN?</h2>
+          <p class="article-list-excerpt">Tai nghe IEM (in-ear monitor) là mẫu tai nghe nhét sâu vào ống tai, gọn và cách âm thụ động khá mạnh. Vì nằm gọn trong tai...</p>
+          <div class="article-list-meta">
+            <span>8 phút đọc</span>
+            <span>&bull;</span>
+            <span><i class="fa-regular fa-calendar"></i> 1 Thg 11, 2025</span>
+          </div>
+        </a>
+
+        <!-- Bài 3 -->
+        <a href="#" class="article-list-card">
+          <div class="article-list-thumb">
+            <img src="img/Articles/pulsar-x-zywoo-the-chosen-mouse-gen-3-chu-t-ergonomic-kem-dongle-8k-1265023180.webp" alt="Pulsar ZywOo The Chosen Mouse Gen.3 khác Gen.2 thế nào? Nên chọn bản nào?">
+          </div>
+          <h2 class="article-list-title">Pulsar ZywOo The Chosen Mouse Gen.3 khác Gen.2 thế nào? Nên chọn bản nào?</h2>
+          <p class="article-list-excerpt">Pulsar ZywOo The Chosen Mouse là dòng chuột gaming công thái học mà Pulsar làm cùng ZywOo. Khi tìm hiểu dòng chuột...</p>
+          <div class="article-list-meta">
+            <span>8 phút đọc</span>
+            <span>&bull;</span>
+            <span><i class="fa-regular fa-calendar"></i> 9 Thg 10, 2025</span>
+          </div>
+        </a>
+
+        <!-- Bài 4 -->
+        <a href="#" class="article-list-card">
+          <div class="article-list-thumb">
+            <img src="img/Articles/driver-chuot-theo-hang-pulsar-x2-v3.avif" alt="Driver và app chuột theo hãng: Pulsar, Lamzu, WLmouse, Scyrox và các hãng khác">
+          </div>
+          <h2 class="article-list-title">Driver và app chuột theo hãng: Pulsar, Lamzu, WLmouse, Scyrox và các hãng khác</h2>
+          <p class="article-list-excerpt">Mỗi hãng chuột có phần mềm riêng để chỉnh DPI, polling rate, LOD, nút bấm và cập nhật firmware. Nhiều hãng đã có web...</p>
+          <div class="article-list-meta">
+            <span>7 phút đọc</span>
+            <span>&bull;</span>
+            <span><i class="fa-regular fa-calendar"></i> 6 Thg 10, 2025</span>
+          </div>
+        </a>
+
+        <!-- Bài 5 -->
+        <a href="#" class="article-list-card">
+          <div class="article-list-thumb">
+            <img src="img/Articles/scyrox-v6s-chu-t-d-i-x-ng-kem-dongle-8k-1263058846.avif" alt="So sánh Scyrox V6S và V8S: nên chọn chuột gaming đối xứng 8K nào?">
+          </div>
+          <h2 class="article-list-title">So sánh Scyrox V6S và V8S: nên chọn chuột gaming đối xứng 8K nào?</h2>
+          <p class="article-list-excerpt">So sánh Scyrox V6S và V8S nghe thì khó, thực ra lại khá dễ. Hai mẫu dùng chung cảm biến PAW3950X, chung MCU Nordic...</p>
+          <div class="article-list-meta">
+            <span>7 phút đọc</span>
+            <span>&bull;</span>
+            <span><i class="fa-regular fa-calendar"></i> 23 Thg 10, 2025</span>
+          </div>
+        </a>
+
+        <!-- Bài 6 -->
+        <a href="#" class="article-list-card">
+          <div class="article-list-thumb">
+            <img src="img/Articles/eS_Xlite_Gallery_Images_01_copy.webp" alt="Pulsar Xlite v4 eS vs. Pulsar eS Xlite + VAXEE: Những thay đổi đáng chú ý">
+          </div>
+          <h2 class="article-list-title">Pulsar Xlite v4 eS vs. Pulsar eS Xlite + VAXEE: Những thay đổi đáng chú ý</h2>
+          <p class="article-list-excerpt">Pulsar eS Xlite + VAXEE giữ lại kiểu dáng công thái học quen thuộc của dòng chuột gaming Pulsar Xlite, đồng thời cải tiến th...</p>
+          <div class="article-list-meta">
+            <span>5 phút đọc</span>
+            <span>&bull;</span>
+            <span><i class="fa-regular fa-calendar"></i> 20 Thg 10, 2025</span>
+          </div>
+        </a>
+
+        <!-- Bài 7 -->
+        <a href="#" class="article-list-card">
+          <div class="article-list-thumb">
+            <img src="img/Articles/wooting-1200-800-px.webp" alt="Wooting 80HE vs 80HE+: Có gì thay đổi giữa hai phiên bản?">
+          </div>
+          <h2 class="article-list-title">Wooting 80HE vs 80HE+: Có gì thay đổi giữa hai phiên bản?</h2>
+          <p class="article-list-excerpt">Với sự ra mắt của Wooting 80HE+, bạn có thể đang thắc mắc phiên bản mới khác gì so với Wooting 80HE nguyên bản. Trước...</p>
+          <div class="article-list-meta">
+            <span>5 phút đọc</span>
+            <span>&bull;</span>
+            <span><i class="fa-regular fa-calendar"></i> 19 Thg 10, 2025</span>
+          </div>
+        </a>
+
+        <!-- Bài 8 -->
+        <a href="#" class="article-list-card">
+          <div class="article-list-thumb">
+            <img src="img/Articles/Sabrina_pc.avif" alt="Ghế công thái học: Lợi ích, cách chọn và khám phá Okamura Nhật Bản">
+          </div>
+          <h2 class="article-list-title">Ghế công thái học: Lợi ích, cách chọn và khám phá Okamura Nhật Bản</h2>
+          <p class="article-list-excerpt">Dù làm việc tại văn phòng, Remote tại nhà hay chơi game trong nhiều giờ, chiếc ghế bạn sử dụng mỗi ngày đều ảnh hưởng đến...</p>
+          <div class="article-list-meta">
+            <span>8 phút đọc</span>
+            <span>&bull;</span>
+            <span><i class="fa-regular fa-calendar"></i> 17 Thg 10, 2025</span>
+          </div>
+        </a>
+
+        <!-- Bài 9 -->
+        <a href="news-rapidtrigger.html" class="article-list-card">
+          <div class="article-list-thumb">
+            <img src="img/Articles/logitech-g-pro-x3-superstrike-1200px.avif" alt="Chuột Gaming Rapid Trigger hoạt động như thế nào?">
+          </div>
+          <h2 class="article-list-title">Chuột Gaming Rapid Trigger hoạt động như thế nào?</h2>
+          <p class="article-list-excerpt">Rapid Trigger từng được biết đến nhiều trên bàn phím Hall Effect, nhưng công nghệ này hiện đã xuất hiện trên chuột gaming...</p>
+          <div class="article-list-meta">
+            <span>5 phút đọc</span>
+            <span>&bull;</span>
+            <span><i class="fa-regular fa-calendar"></i> 9 Thg 10, 2025</span>
+          </div>
+        </a>
+
+        <!-- Bài 10 -->
+        <a href="#" class="article-list-card">
+          <div class="article-list-thumb">
+            <img src="img/Articles/magnet_on_keyboard_copy_16c613d7-ff5a-4a54-a1df-99e84a5b84cc.webp" alt="Khi nam châm gây ảnh hưởng đến bàn phím Hall Effect">
+          </div>
+          <h2 class="article-list-title">Khi nam châm gây ảnh hưởng đến bàn phím Hall Effect</h2>
+          <p class="article-list-excerpt">Bài viết này sẽ giải thích cách nhiễu từ có thể ảnh hưởng đến bàn phím Hall Effect. Các bàn phím Hall Effect như Wooting 60HE+...</p>
+          <div class="article-list-meta">
+            <span>5 phút đọc</span>
+            <span>&bull;</span>
+            <span><i class="fa-regular fa-calendar"></i> 29 Thg 9, 2025</span>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Phân trang -->
+      <div class="articles-pagination" aria-label="Phân trang bài viết">
+        <button type="button" class="page-nav-btn" id="prevPageBtn" aria-label="Trang trước" disabled>
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <span class="page-indicator" id="pageIndicator">1 / 45</span>
+        <button type="button" class="page-nav-btn" id="nextPageBtn" aria-label="Trang sau">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== ĐÁNH GIÁ & HUY HIỆU XÁC THỰC ==================== -->
+  <section class="articles-trust-section">
+    <div class="brands-trust-footer">
+      <div class="judge-me-container">
+        <div class="jm-stars">★★★★★</div>
+        <div class="jm-text-group">
+          <span class="jm-title">1120 đánh giá</span>
+          <span class="jm-sub-verify">Được xác minh bởi <strong class="jm-highlight">Judge.me <span class="jm-tag-box">REVIEWS</span></strong></span>
+        </div>
+      </div>
+
+      <div class="brands-divider"></div>
+
+      <div class="brands-badges-list">
+        <div class="badge-thumb"><img src="img/Xacnhan/diamond.svg" alt="badge 1"></div>
+        <div class="badge-thumb"><img src="img/Xacnhan/platinum.svg" alt="badge 2"></div>
+        <div class="badge-thumb"><img src="img/Xacnhan/gold.svg" alt="badge 3"></div>
+        <div class="badge-thumb"><img src="img/Xacnhan/5-percent.svg" alt="badge 4"></div>
+        <div class="badge-thumb"><img src="img/Xacnhan/5-percent (1).svg" alt="badge 5"></div>
+        <div class="badge-thumb"><img src="img/Xacnhan/gold.svg" alt="badge 6"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER (CHÂN TRANG) ==================== -->
+  <footer class="main-footer">
+    <div class="container">
+
+      <!-- 1. Hàng nhận tin khuyến mãi -->
+      <div class="footer-newsletter-row">
+        <div class="newsletter-info">
+          <h3>Nhận tin khuyến mãi</h3>
+          <p>Nhận voucher giảm 5% ngay sau khi đăng ký.</p>
+        </div>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Email" class="newsletter-input">
+          <button type="submit" class="newsletter-btn">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Lưới thông tin footer (4 cột) -->
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 class="footer-heading">CÔNG TY TNHH PHONG CÁCH XANH</h4>
+          <p class="footer-text">Hơn 17 năm đồng hành cùng game thủ Việt Nam.</p>
+          <p class="footer-text">Nhà phân phối chính thức &amp; độc quyền 20+ thương hiệu gaming cao cấp.</p>
+          <p class="footer-text">ĐKKD: 0307185382 – Sở KH&amp;ĐT TP.HCM (04/02/2009)</p>
+          <ul class="footer-check-list">
+            <li>✓ Hàng chính hãng – hiệu năng thật, độ bền thật</li>
+            <li>✓ Hỗ trợ nhanh – giao hàng toàn quốc</li>
+            <li>✓ Bảo rõ ràng – không vòng vo</li>
+          </ul>
+          <div class="footer-sub-links">
+            <a href="#">Về chúng tôi</a> | <a href="#">Câu hỏi thường gặp</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">LIÊN HỆ &amp; HỖ TRỢ</h4>
+          <p class="footer-text">Tư vấn mua hàng: <a href="tel:0904135321">0904.135.321</a></p>
+          <p class="footer-text">Bảo hành &amp; Hỗ trợ kỹ thuật: <a href="tel:0899454393">0899.454.393</a></p>
+          <p class="footer-text">Tổng đài: <a href="tel:02862921182">(028) 6.292.1182</a> – <a href="tel:02862921183">(028) 6.292.1183</a></p>
+          <p class="footer-text">Zalo: <a href="#">0904.135.321</a></p>
+          <p class="footer-text"><strong>Showroom:</strong> 89 Hồ Văn Huê, P. Đức Nhuận, TP.HCM<br>Mở cửa: 8:30 – 20:00 hàng ngày</p>
+          <p class="footer-text"><strong>Trung tâm bảo hành:</strong> 186 Hồ Văn Huê, P. Đức Nhuận, TP.HCM<br>Thứ 2–Thứ 7 (nghỉ Chủ nhật): Sáng 8:30–11:00 · Chiều 13:30–17:30</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">CHÍNH SÁCH &amp; HỖ TRỢ</h4>
+          <ul class="footer-links-list">
+            <li><a href="#">Chính sách giao hàng</a></li>
+            <li><a href="#">Đổi trả &amp; hoàn tiền</a></li>
+            <li><a href="#">Bảo hành &amp; sửa chữa</a></li>
+            <li><a href="#">Bảo vệ giá 31 ngày</a></li>
+            <li><a href="#">Chính sách quyền riêng tư</a></li>
+            <li><a href="#">Điều khoản dịch vụ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-heading">ƯU ĐÃI &amp; CHƯƠNG TRÌNH</h4>
+          <ul class="footer-links-list">
+            <li><a href="#">Trả góp 0% qua thẻ</a></li>
+            <li><a href="#">Mua trước, trả sau</a></li>
+            <li><a href="#">Hạng thành viên VIP</a></li>
+            <li><a href="#">Chương trình Affiliate</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. Hàng dưới cùng: Mạng xã hội & Huy hiệu Bộ Công Thương -->
+      <div class="footer-bottom-row">
+        <div class="footer-socials">
+          <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+
+        <div class="footer-bct-badge">
+          <img src="img/dathongbao.svg" alt="Đã thông báo Bộ Công Thương">
+        </div>
+      </div>
+
+      <!-- 4. Copyright -->
+      <div class="footer-copyright">
+        <p>© 2026, Phong Cách Xanh.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/product.js"></script>
+  <script src="js/mouse-category.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/order-mock.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
