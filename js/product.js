@@ -7,7 +7,9 @@
 (function (global) {
   'use strict';
 
-  const ALL_PRODUCTS = [
+  const PRODUCT_STORAGE_KEY = 'pcx_products';
+
+  const DEFAULT_PRODUCTS = [
     {
       id: 'mouse-01',
       category: 'mouse',
@@ -30,6 +32,7 @@
       badgeType: 'new',
       specBadge: '40g · 8K',
       specs: ['PAW3950', 'Đối xứng', 'Kèm Dongle 8K'],
+      stock: 15,
       status: 'Sẵn hàng',
       image: 'product/Mouse/scyrox v6/chu-t-khong-day-sieu-nh-scyrox-v6-di-kem-dongle-8k-42603647893749.webp',
       colors: [
@@ -100,6 +103,7 @@
       badgeType: 'sale',
       specBadge: '54g · 8K',
       specs: ['Focus Pro 35K', 'Đối xứng', '8000Hz'],
+      stock: 8,
       status: 'Sẵn hàng',
       image: 'product/Mouse/Razer/v4 pro/razer-viper-v4-pro-chu-t-khong-day-d-i-x-ng-8khz-1229087475.webp',
       colors: [
@@ -175,6 +179,7 @@
       badgeType: 'new',
       specBadge: '47g · 8K',
       specs: ['XS-1 Sensor', 'Lưng cao', '8K Ready'],
+      stock: 4,
       status: 'Sẵn hàng',
       image: 'img/submenu/pulsar-jinggg-x-2800px.webp',
       colors: [
@@ -224,6 +229,7 @@
       badgeType: 'new',
       specBadge: '39g · Magie',
       specs: ['PAW3950 HS', 'Magnesium', '8K Wireless'],
+      stock: 12,
       status: 'Sẵn hàng',
       image: 'img/submenu/Wlmouse-Beast-G-Silver-2800px.webp',
       colors: [
@@ -273,6 +279,7 @@
       badgeType: 'new',
       specBadge: '52g · Ergo',
       specs: ['PAW3950', 'Công thái học', 'Pin 80h'],
+      stock: 18,
       status: 'Sẵn hàng',
       image: 'img/hero/Lamzu_Thorn_v2_2800px.webp',
       colors: [
@@ -322,6 +329,7 @@
       badgeType: 'sale',
       specBadge: '44g · 8K',
       specs: ['PAW3950', 'Hot-swap Switch', '8K Wireless'],
+      stock: 24,
       status: 'Sẵn hàng',
       image: 'img/hero/RAWM-Lev-v4-gt-2800px.webp',
       colors: [
@@ -371,6 +379,7 @@
       badgeType: 'new',
       specBadge: '49g · 4K',
       specs: ['PAW3395', 'Superglide', '4K Dongle'],
+      stock: 3,
       status: 'Sẵn hàng',
       image: 'img/hero/yuki-aim-pulsar-2800px.webp',
       colors: [
@@ -420,6 +429,7 @@
       badgeType: null,
       specBadge: '42g · Magie',
       specs: ['PAW3950 HS', 'Size L', '8K Dongle'],
+      stock: 6,
       status: 'Sẵn hàng',
       image: 'img/Banner/Wlmouse-ma-gic-1200px.webp',
       colors: [
@@ -449,6 +459,48 @@
     }
   ];
 
+  function cloneDefaultProducts() {
+    return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+  }
+
+  function loadProductsFromStorage() {
+    try {
+      const raw = localStorage.getItem(PRODUCT_STORAGE_KEY);
+      if (!raw) {
+        const initial = cloneDefaultProducts();
+        localStorage.setItem(PRODUCT_STORAGE_KEY, JSON.stringify(initial));
+        return initial;
+      }
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed) || parsed.length === 0) {
+        return cloneDefaultProducts();
+      }
+      return parsed.map((item) => ({
+        ...item,
+        stock: typeof item.stock === 'number' && !Number.isNaN(item.stock) ? item.stock : 10
+      }));
+    } catch (e) {
+      return cloneDefaultProducts();
+    }
+  }
+
+  let ALL_PRODUCTS = loadProductsFromStorage();
+
+  function saveProductsData(products) {
+    ALL_PRODUCTS = Array.isArray(products) ? products : [];
+    global.ALL_PRODUCTS = ALL_PRODUCTS;
+    try {
+      localStorage.setItem(PRODUCT_STORAGE_KEY, JSON.stringify(ALL_PRODUCTS));
+    } catch (e) {
+      // Ignore storage quota errors
+    }
+    return ALL_PRODUCTS;
+  }
+
+  function resetProductsData() {
+    return saveProductsData(cloneDefaultProducts());
+  }
+
   /**
    * Tìm sản phẩm theo ID (mặc định trả về sản phẩm đầu tiên nếu không truyền id)
    */
@@ -474,7 +526,10 @@
     return ALL_PRODUCTS.filter((item) => item.id !== product.id).slice(0, count);
   }
 
+  global.DEFAULT_PRODUCTS = DEFAULT_PRODUCTS;
   global.ALL_PRODUCTS = ALL_PRODUCTS;
+  global.saveProductsData = saveProductsData;
+  global.resetProductsData = resetProductsData;
   global.getProductById = getProductById;
   global.getRelatedProducts = getRelatedProducts;
 })(window);

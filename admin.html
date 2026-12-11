@@ -49,6 +49,7 @@
       </a>
       <a href="#orders" class="sidebar-link" data-section="orders">
         <i class="fa-solid fa-boxes-stacked"></i> Quản lý đơn hàng
+        <span class="sidebar-badge" id="sidebarOrdersBadge" style="display: none;">0</span>
       </a>
       <a href="#products" class="sidebar-link" data-section="products">
         <i class="fa-solid fa-computer-mouse"></i> Quản lý sản phẩm
@@ -128,6 +129,15 @@
 
         <!-- Lối tắt nhanh -->
         <section class="admin-quick-grid">
+          <div class="admin-quick-card" data-goto="products">
+            <div class="quick-icon stat-orange"><i class="fa-solid fa-computer-mouse"></i></div>
+            <div class="quick-body">
+              <h3>Quản lý sản phẩm</h3>
+              <p>Thêm, sửa giá, cập nhật tồn kho và trạng thái sản phẩm Gaming Gear.</p>
+            </div>
+            <i class="fa-solid fa-chevron-right quick-arrow"></i>
+          </div>
+
           <div class="admin-quick-card" data-goto="statistics">
             <div class="quick-icon stat-blue"><i class="fa-solid fa-chart-line"></i></div>
             <div class="quick-body">
@@ -146,6 +156,200 @@
             <i class="fa-solid fa-chevron-right quick-arrow"></i>
           </div>
         </section>
+      </div>
+
+      <!-- ==================== SECTION: QUẢN LÝ ĐƠN HÀNG ==================== -->
+      <div class="admin-section" id="section-orders">
+        <div class="admin-section-header">
+          <div>
+            <h2><i class="fa-solid fa-boxes-stacked"></i> Quản Lý Đơn Hàng</h2>
+            <p>Theo dõi đơn đặt hàng từ cửa hàng, xác nhận, đóng gói, cập nhật mã vận đơn và xử lý hoàn/hủy.</p>
+          </div>
+          <div class="admin-filter-group">
+            <button type="button" class="btn-admin-secondary" id="btnExportOrdersCsv" title="Xuất danh sách đơn hàng ra file CSV">
+              <i class="fa-solid fa-file-export"></i> Xuất CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Mini stats cho đơn hàng (click để lọc nhanh) -->
+        <div class="article-mini-stats order-mini-stats">
+          <div class="mini-stat-pill order-stat-filter active" data-order-status="all">
+            <span>Tất cả đơn:</span>
+            <strong id="orderCountAll">0</strong>
+          </div>
+          <div class="mini-stat-pill pill-yellow order-stat-filter" data-order-status="Chờ xác nhận">
+            <span>Chờ xác nhận:</span>
+            <strong id="orderCountPending">0</strong>
+          </div>
+          <div class="mini-stat-pill pill-blue order-stat-filter" data-order-status="processing">
+            <span>Đang xử lý / Giao:</span>
+            <strong id="orderCountShipping">0</strong>
+          </div>
+          <div class="mini-stat-pill pill-green order-stat-filter" data-order-status="Hoàn thành">
+            <span>Hoàn thành:</span>
+            <strong id="orderCountCompleted">0</strong>
+          </div>
+          <div class="mini-stat-pill pill-red order-stat-filter" data-order-status="cancelled">
+            <span>Hủy / Thất bại:</span>
+            <strong id="orderCountCancelled">0</strong>
+          </div>
+        </div>
+
+        <!-- Thanh công cụ tìm kiếm & lọc đơn hàng -->
+        <div class="admin-toolbar">
+          <div class="admin-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="orderSearchInput" placeholder="Tìm theo mã đơn (#PCX...), tên hoặc SĐT khách hàng...">
+          </div>
+          <div class="admin-filter-group">
+            <select id="orderStatusFilter" class="admin-select">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="Chờ xác nhận">Chờ xác nhận</option>
+              <option value="Đã xác nhận">Đã xác nhận</option>
+              <option value="Đang đóng gói">Đang đóng gói</option>
+              <option value="Đang giao hàng">Đang giao hàng</option>
+              <option value="Hoàn thành">Hoàn thành</option>
+              <option value="Giao thất bại">Giao thất bại</option>
+              <option value="Đã hủy">Đã hủy</option>
+            </select>
+            <select id="orderPaymentFilter" class="admin-select">
+              <option value="all">Tất cả thanh toán</option>
+              <option value="cod">COD (Tiền mặt)</option>
+              <option value="qr">Chuyển khoản VietQR</option>
+              <option value="card">Thẻ ATM / Visa</option>
+            </select>
+            <select id="orderSortFilter" class="admin-select">
+              <option value="newest">Mới nhất</option>
+              <option value="total-desc">Giá trị cao nhất</option>
+              <option value="total-asc">Giá trị thấp nhất</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Bảng danh sách đơn hàng -->
+        <div class="admin-panel table-panel">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Mã đơn &amp; Thời gian</th>
+                  <th>Khách hàng</th>
+                  <th>Sản phẩm</th>
+                  <th>Tổng tiền</th>
+                  <th>Thanh toán</th>
+                  <th>Trạng thái</th>
+                  <th style="text-align: right;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+          <div class="admin-empty-state" id="ordersEmptyState" style="display: none;">
+            <i class="fa-solid fa-box-open"></i>
+            <p>Chưa có đơn hàng nào phù hợp với bộ lọc.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== SECTION: QUẢN LÝ SẢN PHẨM ==================== -->
+      <div class="admin-section" id="section-products">
+        <div class="admin-section-header">
+          <div>
+            <h2><i class="fa-solid fa-computer-mouse"></i> Quản Lý Sản Phẩm</h2>
+            <p>Quản lý danh mục Gaming Gear, giá bán, tồn kho và thông số hiển thị trên cửa hàng.</p>
+          </div>
+          <div class="admin-filter-group">
+            <button type="button" class="btn-admin-secondary" id="btnResetProducts" title="Khôi phục danh sách sản phẩm gốc">
+              <i class="fa-solid fa-rotate-left"></i> Khôi phục mặc định
+            </button>
+            <button type="button" class="btn-admin-primary" id="btnOpenAddProduct">
+              <i class="fa-solid fa-plus"></i> Thêm sản phẩm mới
+            </button>
+          </div>
+        </div>
+
+        <!-- Mini stats cho sản phẩm -->
+        <div class="article-mini-stats">
+          <div class="mini-stat-pill">
+            <span>Tổng sản phẩm:</span>
+            <strong id="prodCountAll">0</strong>
+          </div>
+          <div class="mini-stat-pill pill-green">
+            <span>Sẵn hàng:</span>
+            <strong id="prodCountInStock">0</strong>
+          </div>
+          <div class="mini-stat-pill pill-yellow">
+            <span>Sắp hết (≤ 5):</span>
+            <strong id="prodCountLowStock">0</strong>
+          </div>
+          <div class="mini-stat-pill pill-red">
+            <span>Hết hàng:</span>
+            <strong id="prodCountOutStock">0</strong>
+          </div>
+          <div class="mini-stat-pill pill-blue">
+            <span>Đang giảm giá:</span>
+            <strong id="prodCountSale">0</strong>
+          </div>
+        </div>
+
+        <!-- Thanh công cụ tìm kiếm & lọc sản phẩm -->
+        <div class="admin-toolbar">
+          <div class="admin-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="productSearchInput" placeholder="Tìm theo tên sản phẩm, mã SP hoặc hãng...">
+          </div>
+          <div class="admin-filter-group">
+            <select id="productCategoryFilter" class="admin-select">
+              <option value="all">Tất cả danh mục</option>
+              <option value="mouse">Chuột Gaming</option>
+              <option value="keyboard">Bàn phím</option>
+              <option value="mousepad">Lót chuột</option>
+              <option value="headset">Tai nghe</option>
+              <option value="accessory">Phụ kiện</option>
+            </select>
+            <select id="productBrandFilter" class="admin-select">
+              <option value="all">Tất cả hãng</option>
+            </select>
+            <select id="productStatusFilter" class="admin-select">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="in-stock">Sẵn hàng</option>
+              <option value="low-stock">Sắp hết hàng (≤ 5)</option>
+              <option value="out-of-stock">Hết hàng</option>
+            </select>
+            <select id="productSortFilter" class="admin-select">
+              <option value="default">Mặc định</option>
+              <option value="price-asc">Giá tăng dần</option>
+              <option value="price-desc">Giá giảm dần</option>
+              <option value="stock-asc">Tồn kho thấp nhất</option>
+              <option value="name-asc">Tên A - Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Bảng danh sách sản phẩm -->
+        <div class="admin-panel table-panel">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Sản phẩm</th>
+                  <th>Danh mục</th>
+                  <th>Giá bán</th>
+                  <th>Tồn kho</th>
+                  <th>Thông số</th>
+                  <th>Trạng thái</th>
+                  <th style="text-align: right;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody"></tbody>
+            </table>
+          </div>
+          <div class="admin-empty-state" id="productsEmptyState" style="display: none;">
+            <i class="fa-solid fa-box-open"></i>
+            <p>Không tìm thấy sản phẩm nào phù hợp với bộ lọc.</p>
+          </div>
+        </div>
       </div>
 
       <!-- ==================== SECTION: THỐNG KÊ ==================== -->
@@ -316,6 +520,97 @@
         </div>
       </div>
 
+      <!-- ==================== SECTION: QUẢN LÝ NGƯỜI DÙNG ==================== -->
+      <div class="admin-section" id="section-users">
+        <div class="admin-section-header">
+          <div>
+            <h2><i class="fa-solid fa-users"></i> Quản Lý Người Dùng</h2>
+            <p>Quản lý tài khoản khách hàng, phân quyền quản trị viên, trạng thái hoạt động và lịch sử mua hàng.</p>
+          </div>
+          <div class="admin-filter-group">
+            <button type="button" class="btn-admin-secondary" id="btnResetUsers" title="Khôi phục danh sách tài khoản mặc định">
+              <i class="fa-solid fa-rotate-left"></i> Khôi phục mặc định
+            </button>
+            <button type="button" class="btn-admin-primary" id="btnOpenAddUser">
+              <i class="fa-solid fa-user-plus"></i> Thêm tài khoản
+            </button>
+          </div>
+        </div>
+
+        <!-- Mini stats người dùng -->
+        <div class="article-mini-stats">
+          <div class="mini-stat-pill">
+            <span>Tổng tài khoản:</span>
+            <strong id="userCountAll">0</strong>
+          </div>
+          <div class="mini-stat-pill pill-blue">
+            <span>Khách hàng:</span>
+            <strong id="userCountCustomer">0</strong>
+          </div>
+          <div class="mini-stat-pill pill-yellow">
+            <span>Quản trị viên:</span>
+            <strong id="userCountAdmin">0</strong>
+          </div>
+          <div class="mini-stat-pill pill-green">
+            <span>Đang hoạt động:</span>
+            <strong id="userCountActive">0</strong>
+          </div>
+          <div class="mini-stat-pill pill-red">
+            <span>Đã khóa:</span>
+            <strong id="userCountLocked">0</strong>
+          </div>
+        </div>
+
+        <!-- Thanh công cụ tìm kiếm & lọc người dùng -->
+        <div class="admin-toolbar">
+          <div class="admin-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="userSearchInput" placeholder="Tìm theo tên, email hoặc số điện thoại...">
+          </div>
+          <div class="admin-filter-group">
+            <select id="userRoleFilter" class="admin-select">
+              <option value="all">Tất cả vai trò</option>
+              <option value="user">Khách hàng</option>
+              <option value="admin">Quản trị viên</option>
+            </select>
+            <select id="userStatusFilter" class="admin-select">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="active">Đang hoạt động</option>
+              <option value="locked">Đã khóa</option>
+            </select>
+            <select id="userSortFilter" class="admin-select">
+              <option value="newest">Mới nhất</option>
+              <option value="spent-desc">Chi tiêu cao nhất</option>
+              <option value="orders-desc">Nhiều đơn nhất</option>
+              <option value="name-asc">Tên A - Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Bảng danh sách người dùng -->
+        <div class="admin-panel table-panel">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Người dùng</th>
+                  <th>Vai trò</th>
+                  <th>Đơn hàng &amp; Chi tiêu</th>
+                  <th>Ngày tham gia</th>
+                  <th>Trạng thái</th>
+                  <th style="text-align: right;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+          <div class="admin-empty-state" id="usersEmptyState" style="display: none;">
+            <i class="fa-solid fa-users-slash"></i>
+            <p>Không tìm thấy người dùng nào phù hợp với bộ lọc.</p>
+          </div>
+        </div>
+      </div>
+
       <!-- ==================== SECTION: PLACEHOLDER CÁC MỤC KHÁC ==================== -->
       <div class="admin-section" id="section-placeholder">
         <section class="admin-placeholder-box">
@@ -330,6 +625,155 @@
 
     </main>
 
+  </div>
+
+  <!-- ================= MODAL THÊM / SỬA SẢN PHẨM ================= -->
+  <div class="admin-modal-overlay" id="productModalOverlay">
+    <div class="admin-modal admin-modal-lg">
+      <div class="admin-modal-header">
+        <h3 id="productModalTitle">Thêm sản phẩm mới</h3>
+        <button type="button" class="admin-modal-close" id="btnCloseProductModal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="productForm" class="admin-modal-body">
+        <input type="hidden" id="productEditIdInput">
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="prodNameInput">Tên sản phẩm <span class="req">*</span></label>
+            <input type="text" id="prodNameInput" required placeholder="vd: Scyrox V6 8K Wireless">
+          </div>
+          <div class="form-group">
+            <label for="prodBrandInput">Thương hiệu <span class="req">*</span></label>
+            <input type="text" id="prodBrandInput" required placeholder="vd: Scyrox, Pulsar, Razer...">
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="prodCategoryInput">Danh mục</label>
+            <select id="prodCategoryInput">
+              <option value="mouse">Chuột Gaming</option>
+              <option value="keyboard">Bàn phím</option>
+              <option value="mousepad">Lót chuột</option>
+              <option value="headset">Tai nghe</option>
+              <option value="accessory">Phụ kiện</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="prodCodeInput">Mã sản phẩm (ID)</label>
+            <input type="text" id="prodCodeInput" placeholder="Để trống để tự tạo mã">
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="prodPriceInput">Giá bán (₫) <span class="req">*</span></label>
+            <input type="number" id="prodPriceInput" min="0" step="1000" required placeholder="vd: 1550000">
+          </div>
+          <div class="form-group">
+            <label for="prodOldPriceInput">Giá gốc (₫ - nếu có giảm giá)</label>
+            <input type="number" id="prodOldPriceInput" min="0" step="1000" placeholder="vd: 1890000">
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="prodStockInput">Số lượng tồn kho <span class="req">*</span></label>
+            <input type="number" id="prodStockInput" min="0" step="1" required value="10">
+          </div>
+          <div class="form-group">
+            <label for="prodStatusInput">Trạng thái bán</label>
+            <select id="prodStatusInput">
+              <option value="Sẵn hàng">Sẵn hàng</option>
+              <option value="Hết hàng">Hết hàng</option>
+              <option value="Sắp về">Sắp về</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="prodWeightInput">Trọng lượng (gram)</label>
+            <input type="number" id="prodWeightInput" min="0" step="1" placeholder="vd: 45">
+          </div>
+          <div class="form-group">
+            <label for="prodFormInput">Kiểu dáng</label>
+            <select id="prodFormInput">
+              <option value="sym">Đối xứng</option>
+              <option value="ergo">Công thái học</option>
+              <option value="other">Khác</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="prodConnectionInput">Kết nối</label>
+            <select id="prodConnectionInput">
+              <option value="wireless-8k">Không dây 8K</option>
+              <option value="wireless-4k">Không dây 4K</option>
+              <option value="wireless">Không dây 2.4G / BT</option>
+              <option value="wired">Có dây</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="prodBadgeTypeInput">Loại nhãn nổi bật</label>
+            <select id="prodBadgeTypeInput">
+              <option value="">Không có nhãn</option>
+              <option value="new">Mới / Limited (Xanh)</option>
+              <option value="sale">Giảm giá / Hot (Đỏ)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="prodBadgeInput">Nội dung nhãn</label>
+            <input type="text" id="prodBadgeInput" placeholder="vd: Mới, -15%, PRO Series">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prodImageInput">Đường dẫn ảnh sản phẩm</label>
+          <div class="image-input-row">
+            <input type="text" id="prodImageInput" placeholder="img/hero/Lamzu_Thorn_v2_2800px.webp">
+            <select id="prodImagePreset" class="admin-select" title="Chọn nhanh ảnh mẫu">
+              <option value="">-- Chọn ảnh mẫu --</option>
+              <option value="product/Mouse/scyrox v6/chu-t-khong-day-sieu-nh-scyrox-v6-di-kem-dongle-8k-42603647893749.webp">Scyrox V6 8K</option>
+              <option value="product/Mouse/Razer/v4 pro/razer-viper-v4-pro-chu-t-khong-day-d-i-x-ng-8khz-1229087475.webp">Razer Viper V4 Pro</option>
+              <option value="img/submenu/pulsar-jinggg-x-2800px.webp">Pulsar X2H Jinggg</option>
+              <option value="img/submenu/Wlmouse-Beast-G-Silver-2800px.webp">WLmouse Beast G</option>
+              <option value="img/hero/Lamzu_Thorn_v2_2800px.webp">Lamzu Thorn V2</option>
+              <option value="img/hero/RAWM-Lev-v4-gt-2800px.webp">RAWM Leviathan V4</option>
+            </select>
+          </div>
+          <div class="article-img-preview" id="prodImgPreviewWrap" style="display: none;">
+            <img id="prodImgPreview" src="" alt="Preview sản phẩm">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prodSubtitleInput">Mô tả ngắn <span class="req">*</span></label>
+          <input type="text" id="prodSubtitleInput" required placeholder="vd: Chuột gaming không dây siêu nhẹ 40g, tặng kèm sẵn Dongle 8K">
+        </div>
+
+        <div class="form-group">
+          <label for="prodSpecsInput">Tag thông số nổi bật (cách nhau bởi dấu phẩy)</label>
+          <input type="text" id="prodSpecsInput" placeholder="vd: PAW3950, Đối xứng, Kèm Dongle 8K">
+        </div>
+
+        <div class="form-group">
+          <label for="prodDetailSpecsInput">Bảng thông số chi tiết (mỗi dòng: Tên: Giá trị)</label>
+          <textarea id="prodDetailSpecsInput" rows="3" placeholder="Trọng lượng: 40g&#10;Cảm biến: PixArt PAW3950&#10;Bảo hành: 12 tháng chính hãng"></textarea>
+        </div>
+
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-admin-secondary" id="btnCancelProductModal">Hủy bỏ</button>
+          <button type="submit" class="btn-admin-primary" id="btnSaveProduct">
+            <i class="fa-solid fa-floppy-disk"></i> Lưu sản phẩm
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- ================= MODAL THÊM / SỬA BÀI VIẾT ================= -->
@@ -420,6 +864,134 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL THÊM / SỬA NGƯỜI DÙNG ================= -->
+  <div class="admin-modal-overlay" id="userModalOverlay">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h3 id="userModalTitle">Thêm tài khoản mới</h3>
+        <button type="button" class="admin-modal-close" id="btnCloseUserModal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="userForm" class="admin-modal-body">
+        <input type="hidden" id="userEditIdInput">
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="userNameInput">Họ và tên <span class="req">*</span></label>
+            <input type="text" id="userNameInput" required placeholder="vd: Nguyễn Văn An">
+          </div>
+          <div class="form-group">
+            <label for="userPhoneInput">Số điện thoại</label>
+            <input type="tel" id="userPhoneInput" placeholder="vd: 0901234567">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="userEmailInput">Email đăng nhập <span class="req">*</span></label>
+          <input type="email" id="userEmailInput" required placeholder="vd: khachhang@gmail.com">
+        </div>
+
+        <div class="form-group" id="userPasswordGroup">
+          <label for="userPasswordInput">Mật khẩu <span class="req" id="userPasswordReq">*</span></label>
+          <input type="password" id="userPasswordInput" placeholder="Tối thiểu 6 ký tự" minlength="6">
+          <small class="form-hint" id="userPasswordHint" style="display: none;">Để trống nếu không muốn thay đổi mật khẩu hiện tại.</small>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="userRoleInput">Vai trò</label>
+            <select id="userRoleInput">
+              <option value="user">Khách hàng (User)</option>
+              <option value="admin">Quản trị viên (Admin)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="userStatusInput">Trạng thái tài khoản</label>
+            <select id="userStatusInput">
+              <option value="active">Đang hoạt động</option>
+              <option value="locked">Đã khóa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="userNoteInput">Ghi chú nội bộ (chỉ Admin xem)</label>
+          <textarea id="userNoteInput" rows="2" placeholder="vd: Khách VIP hay đặt chuột Gaming, ưu tiên giao nhanh..."></textarea>
+        </div>
+
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-admin-secondary" id="btnCancelUserModal">Hủy bỏ</button>
+          <button type="submit" class="btn-admin-primary" id="btnSaveUser">
+            <i class="fa-solid fa-floppy-disk"></i> Lưu tài khoản
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL CHI TIẾT NGƯỜI DÙNG ================= -->
+  <div class="admin-modal-overlay" id="userDetailModalOverlay">
+    <div class="admin-modal admin-modal-lg">
+      <div class="admin-modal-header">
+        <h3><i class="fa-solid fa-id-card" style="margin-right: 8px; color: #38bdf8;"></i>Chi tiết tài khoản</h3>
+        <button type="button" class="admin-modal-close" id="btnCloseUserDetailModal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="admin-modal-body" id="userDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL ĐẶT LẠI MẬT KHẨU ================= -->
+  <div class="admin-modal-overlay" id="userPasswordModalOverlay">
+    <div class="admin-modal" style="max-width: 440px;">
+      <div class="admin-modal-header">
+        <h3><i class="fa-solid fa-key" style="margin-right: 8px; color: #fbbf24;"></i>Đặt lại mật khẩu</h3>
+        <button type="button" class="admin-modal-close" id="btnCloseUserPasswordModal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="userPasswordForm" class="admin-modal-body">
+        <input type="hidden" id="resetPwdUserIdInput">
+        <p class="reset-pwd-target">Đang đặt lại mật khẩu cho: <strong id="resetPwdUserName">--</strong></p>
+
+        <div class="form-group">
+          <label for="resetPwdNewInput">Mật khẩu mới <span class="req">*</span></label>
+          <input type="password" id="resetPwdNewInput" required minlength="6" placeholder="Nhập mật khẩu mới (tối thiểu 6 ký tự)">
+        </div>
+
+        <div class="form-group">
+          <label for="resetPwdConfirmInput">Xác nhận mật khẩu mới <span class="req">*</span></label>
+          <input type="password" id="resetPwdConfirmInput" required minlength="6" placeholder="Nhập lại mật khẩu mới">
+        </div>
+
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-admin-secondary" id="btnCancelUserPasswordModal">Hủy bỏ</button>
+          <button type="submit" class="btn-admin-primary">
+            <i class="fa-solid fa-check"></i> Cập nhật mật khẩu
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL CHI TIẾT & XỬ LÝ ĐƠN HÀNG ================= -->
+  <div class="admin-modal-overlay" id="orderDetailModalOverlay">
+    <div class="admin-modal admin-modal-lg">
+      <div class="admin-modal-header">
+        <h3>
+          <i class="fa-solid fa-receipt" style="margin-right: 8px; color: #38bdf8;"></i>
+          Chi tiết đơn hàng <span id="orderModalIdTitle"></span>
+        </h3>
+        <button type="button" class="admin-modal-close" id="btnCloseOrderDetailModal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="admin-modal-body" id="orderDetailBody"></div>
     </div>
   </div>
 

@@ -617,10 +617,35 @@
         discount,
         total,
         paymentMethod: paymentNames[paymentMethod] || 'COD',
-        status: 'Đã xác nhận'
+        status: 'Chờ xác nhận',
+        trackingCode: '',
+        internalNote: '',
+        statusHistory: [
+          {
+            status: 'Chờ xác nhận',
+            time: orderDate,
+            note: 'Đơn hàng mới được tạo từ cửa hàng'
+          }
+        ]
       };
 
       saveOrder(newOrder);
+
+      // Trừ tồn kho sản phẩm nếu có dữ liệu sản phẩm trên trang
+      if (Array.isArray(window.ALL_PRODUCTS) && typeof window.saveProductsData === 'function') {
+        let stockChanged = false;
+        newOrder.items.forEach(item => {
+          const prod = window.ALL_PRODUCTS.find(p => p.id === item.id || p.name === item.name);
+          if (prod && typeof prod.stock === 'number') {
+            prod.stock = Math.max(0, prod.stock - (Number(item.quantity) || 1));
+            if (prod.stock === 0) prod.status = 'Hết hàng';
+            stockChanged = true;
+          }
+        });
+        if (stockChanged) {
+          window.saveProductsData(window.ALL_PRODUCTS);
+        }
+      }
 
       // Dọn giỏ hàng
       cart = [];
@@ -661,6 +686,60 @@
     }
   }
 
+  function getOrderStatusClass(status) {
+    switch (status) {
+      case 'Chờ xác nhận':
+        return 'pcx-status-pending';
+      case 'Đã xác nhận':
+        return 'pcx-status-confirmed';
+      case 'Đang đóng gói':
+        return 'pcx-status-packing';
+      case 'Đang giao hàng':
+        return 'pcx-status-shipping';
+      case 'Hoàn thành':
+        return 'pcx-status-completed';
+      case 'Giao thất bại':
+        return 'pcx-status-failed';
+      case 'Đã hủy':
+        return 'pcx-status-cancelled';
+      default:
+        return 'pcx-status-pending';
+    }
+  }
+
+  function formatNowTime() {
+    const now = new Date();
+    return `${now.getDate().toString().padStart(2, '0')}/${(now.getMonth() + 1).toString().padStart(2, '0')}/${now.getFullYear()} ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+  }
+
+  function confirmOrderReceived(orderId) {
+    const orders = loadOrders();
+    const idx = orders.findIndex(o => o.id === orderId);
+    if (idx === -1) return;
+
+    const target = orders[idx];
+    if (target.status !== 'Đang giao hàng') return;
+
+    if (!confirm(`Xác nhận bạn đã nhận được đầy đủ sản phẩm của đơn hàng ${orderId}?`)) {
+      return;
+    }
+
+    const nowStr = formatNowTime();
+    target.status = 'Hoàn thành';
+    if (!Array.isArray(target.statusHistory)) {
+      target.statusHistory = [];
+    }
+    target.statusHistory.push({
+      status: 'Hoàn thành',
+      time: nowStr,
+      note: 'Khách hàng xác nhận đã nhận được hàng'
+    });
+
+    localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+    renderOrderHistory();
+    showToast(`Cảm ơn bạn! Đơn hàng ${orderId} đã hoàn thành.`, 'success');
+  }
+
   // ===================== RENDER LỊCH SỬ ĐƠN HÀNG =====================
   function renderOrderHistory() {
     const list = document.getElementById('pcxOrderHistoryList');
@@ -679,24 +758,45 @@
     let html = '';
 
     orders.forEach(ord => {
-      const itemsDetail = ord.items.map(it => `• ${escapeHtml(it.name)} (${it.quantity}x)`).join('<br>');
+      const statusText = ord.status || 'Chờ xác nhận';
+      const statusCls = getOrderStatusClass(statusText);
+      const itemsDetail = (ord.items || []).map(it => `• ${escapeHtml(it.name)} (${it.quantity}x)`).join('<br>');
+      const trackingHtml = ord.trackingCode
+        ? `<div class="pcx-hist-tracking"><i class="fa-solid fa-truck-fast"></i> Mã vận đơn: <strong>${escapeHtml(ord.trackingCode)}</strong></div>`
+        : '';
+      const receiveBtnHtml = statusText === 'Đang giao hàng'
+        ? `<div class="pcx-hist-actions">
+             <button type="button" class="pcx-btn-confirm-received" data-confirm-received="${escapeHtml(ord.id)}">
+               <i class="fa-solid fa-box-open"></i> Đã nhận được hàng
+             </button>
+           </div>`
+        : '';
+
       html += `
         <div class="pcx-history-card">
           <div class="pcx-hist-head">
-            <span class="pcx-hist-id">${ord.id}</span>
-            <span class="pcx-hist-status pcx-status-confirmed">${ord.status}</span>
+            <span class="pcx-hist-id">${escapeHtml(ord.id)}</span>
+            <span class="pcx-hist-status ${statusCls}">${escapeHtml(statusText)}</span>
           </div>
-          <div class="pcx-hist-time"><i class="fa-regular fa-clock"></i> ${ord.date}</div>
+          <div class="pcx-hist-time"><i class="fa-regular fa-clock"></i> ${escapeHtml(ord.date)}</div>
+          ${trackingHtml}
           <div class="pcx-hist-items">${itemsDetail}</div>
           <div class="pcx-hist-foot">
-            <span class="pcx-hist-method"><i class="fa-solid fa-credit-card"></i> ${ord.paymentMethod}</span>
-            <span class="pcx-hist-total">${ord.total.toLocaleString('vi-VN')}₫</span>
+            <span class="pcx-hist-method"><i class="fa-solid fa-credit-card"></i> ${escapeHtml(ord.paymentMethod)}</span>
+            <span class="pcx-hist-total">${Number(ord.total || 0).toLocaleString('vi-VN')}₫</span>
           </div>
+          ${receiveBtnHtml}
         </div>
       `;
     });
 
     list.innerHTML = html;
+
+    list.querySelectorAll('[data-confirm-received]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        confirmOrderReceived(btn.dataset.confirmReceived);
+      });
+    });
   }
 
   // ===================== TIỆN ÍCH MODAL =====================

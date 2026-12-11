@@ -3210,6 +3210,66 @@ body {
   color: #166534;
 }
 
+.pcx-status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.pcx-status-packing {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.pcx-status-shipping {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.pcx-status-completed {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.pcx-status-failed,
+.pcx-status-cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.pcx-hist-tracking {
+  font-size: 12px;
+  color: #0284c7;
+  margin-bottom: 8px;
+}
+
+.pcx-hist-actions {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.pcx-btn-confirm-received {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: none;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.pcx-btn-confirm-received:hover {
+  background: #15803d;
+  transform: translateY(-1px);
+}
+
 .pcx-hist-time {
   font-size: 12px;
   color: #64748b;

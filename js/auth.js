@@ -21,6 +21,7 @@
       phone: '0904135321',
       password: 'admin123',
       role: 'admin',
+      status: 'active',
       createdAt: '2026-01-01'
     },
     {
@@ -30,6 +31,7 @@
       phone: '0901234567',
       password: '123456',
       role: 'user',
+      status: 'active',
       createdAt: '2026-01-15'
     }
   ];
@@ -81,6 +83,10 @@
       return { success: false, message: 'Email hoặc mật khẩu không chính xác!' };
     }
 
+    if (user.status === 'locked') {
+      return { success: false, message: 'Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên!' };
+    }
+
     setCurrentUser(user);
     return { success: true, user };
   }
@@ -103,6 +109,7 @@
       phone: data.phone ? data.phone.trim() : '',
       password: data.password,
       role: 'user', // Tài khoản đăng ký luôn là user
+      status: 'active',
       createdAt: new Date().toISOString().split('T')[0]
     };
 
@@ -249,9 +256,17 @@
     initHeaderUserUI();
   });
 
+  function resetUsers() {
+    const cloned = DEFAULT_USERS.map((u) => ({ ...u }));
+    saveUsers(cloned);
+    return cloned;
+  }
+
   // Xuất API toàn cục để login.html và admin.html sử dụng
   window.PCX_AUTH = {
     getUsers,
+    saveUsers,
+    resetUsers,
     getCurrentUser,
     setCurrentUser,
     login,
