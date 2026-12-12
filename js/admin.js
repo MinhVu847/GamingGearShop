@@ -2197,14 +2197,17 @@
 
     // 6. Sự kiện Quản lý sản phẩm
     document.getElementById('btnOpenAddProduct').addEventListener('click', () => openProductModal(null));
-    document.getElementById('btnResetProducts').addEventListener('click', () => {
-      if (!confirm('Khôi phục toàn bộ danh sách sản phẩm về dữ liệu mặc định ban đầu?')) return;
-      if (typeof window.resetProductsData === 'function') {
-        window.resetProductsData();
-      }
-      renderProductsTable();
-      showToast('Đã khôi phục danh sách sản phẩm mặc định!');
-    });
+    const btnResetProducts = document.getElementById('btnResetProducts');
+    if (btnResetProducts) {
+      btnResetProducts.addEventListener('click', () => {
+        if (!confirm('Khôi phục toàn bộ danh sách sản phẩm về dữ liệu mặc định ban đầu?')) return;
+        if (typeof window.resetProductsData === 'function') {
+          window.resetProductsData();
+        }
+        renderProductsTable();
+        showToast('Đã khôi phục danh sách sản phẩm mặc định!');
+      });
+    }
     document.getElementById('btnCloseProductModal').addEventListener('click', closeProductModal);
     document.getElementById('btnCancelProductModal').addEventListener('click', closeProductModal);
     document.getElementById('productModalOverlay').addEventListener('click', (e) => {
@@ -2249,15 +2252,18 @@
 
     // 8. Sự kiện Quản lý người dùng
     document.getElementById('btnOpenAddUser').addEventListener('click', () => openUserModal(null));
-    document.getElementById('btnResetUsers').addEventListener('click', () => {
-      if (!confirm('Khôi phục danh sách tài khoản về dữ liệu mặc định ban đầu?')) return;
-      if (window.PCX_AUTH && typeof window.PCX_AUTH.resetUsers === 'function') {
-        window.PCX_AUTH.resetUsers();
-      }
-      renderUsersTable();
-      renderOverview();
-      showToast('Đã khôi phục danh sách tài khoản mặc định!');
-    });
+    const btnResetUsers = document.getElementById('btnResetUsers');
+    if (btnResetUsers) {
+      btnResetUsers.addEventListener('click', () => {
+        if (!confirm('Khôi phục danh sách tài khoản về dữ liệu mặc định ban đầu?')) return;
+        if (window.PCX_AUTH && typeof window.PCX_AUTH.resetUsers === 'function') {
+          window.PCX_AUTH.resetUsers();
+        }
+        renderUsersTable();
+        renderOverview();
+        showToast('Đã khôi phục danh sách tài khoản mặc định!');
+      });
+    }
     document.getElementById('btnCloseUserModal').addEventListener('click', closeUserModal);
     document.getElementById('btnCancelUserModal').addEventListener('click', closeUserModal);
     document.getElementById('userModalOverlay').addEventListener('click', (e) => {

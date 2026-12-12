@@ -196,6 +196,9 @@
               <div class="pd-main-image-box">
                 <span class="pd-badge" id="pdBadge" style="display: none;"></span>
                 <img src="" alt="" id="pdMainImg">
+                <button type="button" class="pd-zoom-btn" id="pdZoomBtn" aria-label="Phóng to ảnh sản phẩm">
+                  <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </button>
               </div>
             </div>
 
@@ -428,6 +431,14 @@
 
     </div>
   </footer>
+
+  <!-- Lightbox phóng to ảnh sản phẩm -->
+  <div class="pd-lightbox" id="pdLightbox" aria-hidden="true">
+    <button type="button" class="pd-lightbox-close" id="pdLightboxClose" aria-label="Đóng">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <img src="" alt="" id="pdLightboxImg">
+  </div>
 
   <!-- Scripts -->
   <script src="js/product.js"></script>

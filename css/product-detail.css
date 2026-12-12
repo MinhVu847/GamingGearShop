@@ -87,7 +87,7 @@ body.pd-body {
 /* Cột trái: Gallery dọc + ảnh chính */
 .pd-gallery-wrapper {
   display: grid;
-  grid-template-columns: 76px 1fr;
+  grid-template-columns: 60px 1fr;
   gap: 16px;
   align-items: start;
 }
@@ -95,23 +95,25 @@ body.pd-body {
 .pd-thumbs {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  max-height: 500px;
+  gap: 8px;
+  max-height: 540px;
   overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .pd-thumb-btn {
-  width: 76px;
-  height: 76px;
-  padding: 6px;
-  background: #f8fafc;
+  width: 60px;
+  height: 60px;
+  padding: 4px;
+  background: #ffffff;
   border: 1.5px solid #e5e7eb;
-  border-radius: 10px;
+  border-radius: 8px;
   cursor: pointer;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .pd-thumb-btn:hover {
@@ -120,25 +122,27 @@ body.pd-body {
 
 .pd-thumb-btn.active {
   border-color: #1d4ed8;
-  background: #eff6ff;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px #1d4ed8;
 }
 
 .pd-thumb-btn img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  border-radius: 4px;
 }
 
 .pd-main-image-box {
   position: relative;
-  background: #f8fafc;
-  border: 1px solid #f1f5f9;
-  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
   aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 28px;
+  padding: 24px;
   overflow: hidden;
 }
 
@@ -150,7 +154,75 @@ body.pd-body {
 }
 
 .pd-main-image-box:hover img {
+  transform: scale(1.04);
+}
+
+.pd-zoom-btn {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #4b5563;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  z-index: 2;
+}
+
+.pd-zoom-btn:hover {
+  color: #1d4ed8;
+  border-color: #93c5fd;
   transform: scale(1.06);
+}
+
+.pd-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.82);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 9999;
+}
+
+.pd-lightbox.is-open {
+  display: flex;
+}
+
+.pd-lightbox img {
+  max-width: min(90vw, 900px);
+  max-height: 88vh;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  object-fit: contain;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.pd-lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111827;
+  font-size: 18px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .pd-badge {

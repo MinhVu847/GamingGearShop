@@ -13,418 +13,11 @@
 
   const ITEMS_PER_PAGE = 6;
 
-  // ===================== DỮ LIỆU 18 SẢN PHẨM CHUỘT (3 TRANG) =====================
-  const MOUSE_PRODUCTS = [
-    // --- TRANG 1 ---
-    {
-      id: 'mouse-01',
-      name: 'Scyrox V6 8K Wireless',
-      brand: 'Scyrox',
-      subtitle: 'Chuột gaming không dây siêu nhẹ',
-      weight: 40,
-      weightGroup: 'ultra',
-      form: 'sym',
-      grips: ['claw', 'fingertip'],
-      connection: 'wireless-8k',
-      price: 1550000,
-      oldPrice: null,
-      rating: '5.0',
-      isNew: true,
-      badge: 'Mới',
-      badgeType: 'new',
-      specBadge: '40g · 8K',
-      specs: ['PAW3950', 'Đối xứng', 'Kèm Dongle 8K'],
-      status: 'Sẵn hàng',
-      image: 'product/Mouse/scyrox v6/chu-t-khong-day-sieu-nh-scyrox-v6-di-kem-dongle-8k-42603647893749.webp',
-      colors: [
-        { label: 'Trắng', img: 'product/Mouse/scyrox v6/chu-t-khong-day-sieu-nh-scyrox-v6-di-kem-dongle-8k-42603647893749.webp' }
-      ]
-    },
-    {
-      id: 'mouse-02',
-      name: 'Razer Viper V4 Pro',
-      brand: 'Razer',
-      subtitle: 'Chuột esports không dây đối xứng',
-      weight: 54,
-      weightGroup: 'light',
-      form: 'sym',
-      grips: ['claw', 'palm'],
-      connection: 'wireless-8k',
-      price: 3690000,
-      oldPrice: 4100000,
-      rating: '4.9',
-      isNew: true,
-      badge: '-10%',
-      badgeType: 'sale',
-      specBadge: '54g · 8K',
-      specs: ['Focus Pro 35K', 'Đối xứng', '8000Hz'],
-      status: 'Sẵn hàng',
-      image: 'product/Mouse/Razer/v4 pro/razer-viper-v4-pro-chu-t-khong-day-d-i-x-ng-8khz-1229087475.webp',
-      colors: [
-        { label: 'Đen', img: 'product/Mouse/Razer/v4 pro/razer-viper-v4-pro-chu-t-khong-day-d-i-x-ng-8khz-1229087475.webp' },
-        { label: 'Trắng', img: 'product/Mouse/Razer/v4 pro/razer-viper-v4-pro-chu-t-khong-day-d-i-x-ng-8khz-1229087485.webp' }
-      ]
-    },
-    {
-      id: 'mouse-03',
-      name: 'Pulsar X2H Jinggg Edition',
-      brand: 'Pulsar',
-      subtitle: 'Phiên bản giới hạn cho Claw Grip',
-      weight: 47,
-      weightGroup: 'light',
-      form: 'sym',
-      grips: ['claw'],
-      connection: 'wireless-8k',
-      price: 2790000,
-      oldPrice: null,
-      rating: '5.0',
-      isNew: true,
-      badge: 'PRO Series',
-      badgeType: 'new',
-      specBadge: '47g · 8K',
-      specs: ['XS-1 Sensor', 'Lưng cao', '8K Ready'],
-      status: 'Sẵn hàng',
-      image: 'img/submenu/pulsar-jinggg-x-2800px.webp',
-      colors: []
-    },
-    {
-      id: 'mouse-04',
-      name: 'WLmouse Beast G Silver',
-      brand: 'WLmouse',
-      subtitle: 'Khung hợp kim Magie siêu nhẹ',
-      weight: 39,
-      weightGroup: 'ultra',
-      form: 'sym',
-      grips: ['claw', 'fingertip'],
-      connection: 'wireless-8k',
-      price: 3250000,
-      oldPrice: null,
-      rating: '4.9',
-      isNew: true,
-      badge: null,
-      badgeType: null,
-      specBadge: '39g · Magie',
-      specs: ['PAW3950 HS', 'Magnesium', '8K Wireless'],
-      status: 'Sẵn hàng',
-      image: 'img/submenu/Wlmouse-Beast-G-Silver-2800px.webp',
-      colors: []
-    },
-    {
-      id: 'mouse-05',
-      name: 'Pulsar Xlite V4 eS',
-      brand: 'Pulsar',
-      subtitle: 'Chuột công thái học màn hình OLED',
-      weight: 52,
-      weightGroup: 'light',
-      form: 'ergo',
-      grips: ['palm', 'claw'],
-      connection: 'wireless-8k',
-      price: 2590000,
-      oldPrice: 2950000,
-      rating: '4.8',
-      isNew: false,
-      badge: '-12%',
-      badgeType: 'sale',
-      specBadge: '52g · Ergo',
-      specs: ['XS-1 Sensor', 'Công thái học', 'Driverless'],
-      status: '• Sắp về thêm',
-      image: 'product/Mouse/Razer/v4 pro/razer-viper-v4-pro-chu-t-khong-day-d-i-x-ng-8khz-1229087485.webp',
-      colors: []
-    },
-    {
-      id: 'mouse-06',
-      name: 'Lamzu Maya X 8K',
-      brand: 'Lamzu',
-      subtitle: 'Dáng đối xứng cân bằng đa kiểu cầm',
-      weight: 47,
-      weightGroup: 'light',
-      form: 'sym',
-      grips: ['claw', 'palm', 'fingertip'],
-      connection: 'wireless-8k',
-      price: 2490000,
-      oldPrice: null,
-      rating: '5.0',
-      isNew: false,
-      badge: null,
-      badgeType: null,
-      specBadge: '47g · 8K',
-      specs: ['PAW3950', 'Omron Optical', '8K Dongle'],
-      status: 'Sẵn hàng',
-      image: 'product/Mouse/scyrox v6/chu-t-khong-day-sieu-nh-scyrox-v6-di-kem-dongle-8k-42603647893749.webp',
-      colors: []
-    },
-
-    // --- TRANG 2 ---
-    {
-      id: 'mouse-07',
-      name: 'Lamzu Thorn V2 Wireless',
-      brand: 'Lamzu',
-      subtitle: 'Chuột công thái học siêu nhẹ 4K/8K',
-      weight: 52,
-      weightGroup: 'light',
-      form: 'ergo',
-      grips: ['palm', 'claw'],
-      connection: 'wireless-8k',
-      price: 2390000,
-      oldPrice: null,
-      rating: '4.9',
-      isNew: true,
-      badge: 'Mới',
-      badgeType: 'new',
-      specBadge: '52g · Ergo',
-      specs: ['PAW3950', 'Công thái học', 'Pin 80h'],
-      status: 'Sẵn hàng',
-      image: 'img/hero/Lamzu_Thorn_v2_2800px.webp',
-      colors: []
-    },
-    {
-      id: 'mouse-08',
-      name: 'RAWM Leviathan V4 GT',
-      brand: 'RAWM',
-      subtitle: 'Chuột gaming đối xứng giá tốt 8KHz',
-      weight: 44,
-      weightGroup: 'ultra',
-      form: 'sym',
-      grips: ['claw', 'fingertip'],
-      connection: 'wireless-8k',
-      price: 1390000,
-      oldPrice: 1590000,
-      rating: '4.8',
-      isNew: true,
-      badge: '-13%',
-      badgeType: 'sale',
-      specBadge: '44g · 8K',
-      specs: ['PAW3950', 'Hot-swap Switch', '8K Wireless'],
-      status: 'Sẵn hàng',
-      image: 'img/hero/RAWM-Lev-v4-gt-2800px.webp',
-      colors: []
-    },
-    {
-      id: 'mouse-09',
-      name: 'Pulsar x Yuki Aim X2H',
-      brand: 'Pulsar',
-      subtitle: 'Phiên bản collab Yuki Aim độc quyền',
-      weight: 49,
-      weightGroup: 'light',
-      form: 'sym',
-      grips: ['claw'],
-      connection: 'wireless-4k',
-      price: 3150000,
-      oldPrice: null,
-      rating: '5.0',
-      isNew: true,
-      badge: 'Limited',
-      badgeType: 'new',
-      specBadge: '49g · 4K',
-      specs: ['PAW3395', 'Superglide', '4K Dongle'],
-      status: 'Sẵn hàng',
-      image: 'img/hero/yuki-aim-pulsar-2800px.webp',
-      colors: []
-    },
-    {
-      id: 'mouse-10',
-      name: 'WLmouse Beast X Max 8K',
-      brand: 'WLmouse',
-      subtitle: 'Form lớn khung Magie cho tay trung - to',
-      weight: 42,
-      weightGroup: 'ultra',
-      form: 'sym',
-      grips: ['palm', 'claw'],
-      connection: 'wireless-8k',
-      price: 3490000,
-      oldPrice: null,
-      rating: '4.9',
-      isNew: false,
-      badge: null,
-      badgeType: null,
-      specBadge: '42g · Magie',
-      specs: ['PAW3950 HS', 'Size L', '8K Dongle'],
-      status: 'Sẵn hàng',
-      image: 'img/Banner/Wlmouse-ma-gic-1200px.webp',
-      colors: []
-    },
-    {
-      id: 'mouse-11',
-      name: 'Scyrox V8 8K Wireless',
-      brand: 'Scyrox',
-      subtitle: 'Lưng gù cao tối ưu Claw Grip siêu nhẹ',
-      weight: 38,
-      weightGroup: 'ultra',
-      form: 'sym',
-      grips: ['claw', 'fingertip'],
-      connection: 'wireless-8k',
-      price: 1490000,
-      oldPrice: null,
-      rating: '5.0',
-      isNew: false,
-      badge: 'Best Value',
-      badgeType: 'new',
-      specBadge: '38g · 8K',
-      specs: ['PAW3950', 'Omron Optical', '38g Siêu nhẹ'],
-      status: 'Sẵn hàng',
-      image: 'product/Mouse/scyrox v6/chu-t-khong-day-sieu-nh-scyrox-v6-di-kem-dongle-8k-42603647893749.webp',
-      colors: []
-    },
-    {
-      id: 'mouse-12',
-      name: 'Razer DeathAdder V3 Pro',
-      brand: 'Razer',
-      subtitle: 'Chuột công thái học chuẩn thi đấu FPS',
-      weight: 63,
-      weightGroup: 'standard',
-      form: 'ergo',
-      grips: ['palm', 'claw'],
-      connection: 'wireless-4k',
-      price: 2890000,
-      oldPrice: 3490000,
-      rating: '4.9',
-      isNew: false,
-      badge: '-17%',
-      badgeType: 'sale',
-      specBadge: '63g · Ergo',
-      specs: ['Focus Pro 30K', 'Công thái học', 'Pin 90h'],
-      status: 'Sẵn hàng',
-      image: 'product/Mouse/Razer/v4 pro/razer-viper-v4-pro-chu-t-khong-day-d-i-x-ng-8khz-1229087475.webp',
-      colors: [
-        { label: 'Đen', img: 'product/Mouse/Razer/v4 pro/razer-viper-v4-pro-chu-t-khong-day-d-i-x-ng-8khz-1229087475.webp' },
-        { label: 'Trắng', img: 'product/Mouse/Razer/v4 pro/razer-viper-v4-pro-chu-t-khong-day-d-i-x-ng-8khz-1229087485.webp' }
-      ]
-    },
-
-    // --- TRANG 3 ---
-    {
-      id: 'mouse-13',
-      name: 'Pulsar X2 CrazyLight',
-      brand: 'Pulsar',
-      subtitle: 'Phiên bản siêu nhẹ chỉ 35g không lỗ',
-      weight: 35,
-      weightGroup: 'ultra',
-      form: 'sym',
-      grips: ['claw', 'fingertip'],
-      connection: 'wireless-8k',
-      price: 2990000,
-      oldPrice: null,
-      rating: '5.0',
-      isNew: true,
-      badge: 'Mới',
-      badgeType: 'new',
-      specBadge: '35g · 8K',
-      specs: ['XS-1 Sensor', 'Vỏ kín 35g', '8K Dongle'],
-      status: 'Sẵn hàng',
-      image: 'img/submenu/pulsar-jinggg-x-2800px.webp',
-      colors: []
-    },
-    {
-      id: 'mouse-14',
-      name: 'WLmouse Beast X Mini',
-      brand: 'WLmouse',
-      subtitle: 'Chuột Magie size nhỏ cho Fingertip',
-      weight: 34,
-      weightGroup: 'ultra',
-      form: 'sym',
-      grips: ['fingertip', 'claw'],
-      connection: 'wireless-4k',
-      price: 3190000,
-      oldPrice: null,
-      rating: '4.9',
-      isNew: false,
-      badge: null,
-      badgeType: null,
-      specBadge: '34g · Mini',
-      specs: ['PAW3395', 'Size S', '4K Wireless'],
-      status: 'Sẵn hàng',
-      image: 'img/submenu/Wlmouse-Beast-G-Silver-2800px.webp',
-      colors: []
-    },
-    {
-      id: 'mouse-15',
-      name: 'Razer DeathAdder V3 Wired',
-      brand: 'Razer',
-      subtitle: 'Chuột có dây 8KHz độ trễ gần như 0ms',
-      weight: 59,
-      weightGroup: 'light',
-      form: 'ergo',
-      grips: ['palm', 'claw'],
-      connection: 'wired',
-      price: 1290000,
-      oldPrice: 1490000,
-      rating: '4.8',
-      isNew: false,
-      badge: '-13%',
-      badgeType: 'sale',
-      specBadge: '59g · Có dây 8K',
-      specs: ['Focus Pro 30K', 'Dây Speedflex', '8000Hz Native'],
-      status: 'Sẵn hàng',
-      image: 'product/Mouse/Razer/v4 pro/razer-viper-v4-pro-chu-t-khong-day-d-i-x-ng-8khz-1229087475.webp',
-      colors: []
-    },
-    {
-      id: 'mouse-16',
-      name: 'Lamzu Atlantis Mini 4K',
-      brand: 'Lamzu',
-      subtitle: 'Chuột Claw Grip nhỏ gọn kèm dongle 4K',
-      weight: 49,
-      weightGroup: 'light',
-      form: 'sym',
-      grips: ['claw', 'fingertip'],
-      connection: 'wireless-4k',
-      price: 2150000,
-      oldPrice: 2390000,
-      rating: '4.9',
-      isNew: false,
-      badge: '-10%',
-      badgeType: 'sale',
-      specBadge: '49g · 4K',
-      specs: ['PAW3395', 'Huano Blue', '4K Wireless'],
-      status: 'Sẵn hàng',
-      image: 'img/hero/Lamzu_Thorn_v2_2800px.webp',
-      colors: []
-    },
-    {
-      id: 'mouse-17',
-      name: 'RAWM SA-SH01 Pro',
-      brand: 'RAWM',
-      subtitle: 'Thiết kế đối xứng kèm switch thay nóng',
-      weight: 55,
-      weightGroup: 'light',
-      form: 'sym',
-      grips: ['claw', 'palm'],
-      connection: 'wireless-4k',
-      price: 1190000,
-      oldPrice: null,
-      rating: '4.7',
-      isNew: false,
-      badge: null,
-      badgeType: null,
-      specBadge: '55g · Hot-swap',
-      specs: ['PAW3395', 'Hot-swap', '4K Wireless'],
-      status: 'Sẵn hàng',
-      image: 'img/hero/RAWM-Lev-v4-gt-2800px.webp',
-      colors: []
-    },
-    {
-      id: 'mouse-18',
-      name: 'Pulsar X2V2 Wired',
-      brand: 'Pulsar',
-      subtitle: 'Bản có dây ổn định, tối ưu chi phí',
-      weight: 53,
-      weightGroup: 'light',
-      form: 'sym',
-      grips: ['claw', 'fingertip'],
-      connection: 'wired',
-      price: 1350000,
-      oldPrice: null,
-      rating: '4.8',
-      isNew: false,
-      badge: null,
-      badgeType: null,
-      specBadge: '53g · Có dây',
-      specs: ['PAW3395', 'Optical Switch', 'Dây Paracord'],
-      status: 'Sẵn hàng',
-      image: 'img/hero/yuki-aim-pulsar-2800px.webp',
-      colors: []
-    }
-  ];
+  // ===================== NGUỒN DỮ LIỆU TỪ PRODUCT.JS =====================
+  function getMouseProducts() {
+    const all = Array.isArray(window.ALL_PRODUCTS) ? window.ALL_PRODUCTS : [];
+    return all.filter((p) => !p.category || p.category === 'mouse');
+  }
 
   // ===================== TRẠNG THÁI BỘ LỌC & PHÂN TRANG =====================
   const state = {
@@ -473,11 +66,12 @@
   }
 
   function getFilteredProducts() {
-    let list = MOUSE_PRODUCTS.filter((p) => {
+    let list = getMouseProducts().filter((p) => {
       if (state.brands.length && !state.brands.includes(p.brand)) return false;
       if (state.weights.length && !state.weights.includes(p.weightGroup)) return false;
       if (state.forms.length && !state.forms.includes(p.form)) return false;
-      if (state.grips.length && !state.grips.some((g) => p.grips.includes(g))) return false;
+      const grips = Array.isArray(p.grips) ? p.grips : [];
+      if (state.grips.length && !state.grips.some((g) => grips.includes(g))) return false;
       if (state.connections.length && !state.connections.includes(p.connection)) return false;
 
       if (state.priceRange === 'under-1.5m' && p.price >= 1500000) return false;
@@ -501,7 +95,7 @@
         list.sort((a, b) => b.price - a.price);
         break;
       case 'weight-asc':
-        list.sort((a, b) => a.weight - b.weight);
+        list.sort((a, b) => (Number(a.weight) || 999) - (Number(b.weight) || 999));
         break;
       case 'newest':
         list.sort((a, b) => Number(b.isNew) - Number(a.isNew));
@@ -570,8 +164,15 @@
       ? `<span class="product-price-old">${formatPrice(p.oldPrice)}</span>`
       : '';
 
-    const swatchesHTML = p.colors.length
-      ? p.colors
+    const colors = Array.isArray(p.colors) ? p.colors : [];
+    const specs = Array.isArray(p.specs) ? p.specs : [];
+    const specBadgeText = p.specBadge || (p.weight ? `${p.weight}g` : '');
+    const specBadgeHTML = specBadgeText ? `<span class="badge-spec">${specBadgeText}</span>` : '';
+    const effectiveStatus =
+      typeof p.stock === 'number' && p.stock <= 0 ? 'Hết hàng' : p.status || 'Sẵn hàng';
+
+    const swatchesHTML = colors.length
+      ? colors
           .map(
             (c, idx) => `
           <div class="color-thumb ${idx === 0 ? 'active' : ''}" title="${c.label}" data-img="${c.img}">
@@ -584,27 +185,27 @@
     return `
       <div class="product-card" data-id="${p.id}">
         ${badgeHTML}
-        <span class="badge-spec">${p.specBadge}</span>
+        ${specBadgeHTML}
         <div class="product-image">
           <img src="${p.image}" alt="${p.name}">
           <button class="btn-quick-add" data-id="${p.id}" data-name="${p.name}" data-price="${p.price}">+ Chọn nhanh</button>
         </div>
         <div class="product-info">
           <h3 class="product-name">${p.name}</h3>
-          <p class="product-subtext">${p.subtitle}</p>
+          <p class="product-subtext">${p.subtitle || ''}</p>
           <div class="mouse-specs-line">
-            ${p.specs.map((s) => `<span class="spec-tag">${s}</span>`).join('')}
+            ${specs.map((s) => `<span class="spec-tag">${s}</span>`).join('')}
           </div>
           <div class="product-meta">
             <div class="price-group">
               <span class="product-price">${formatPrice(p.price)}</span>
               ${oldPriceHTML}
             </div>
-            <div class="product-rating"><span>${p.rating}</span> <i class="fa-solid fa-star"></i></div>
+            <div class="product-rating"><span>${p.rating || '5.0'}</span> <i class="fa-solid fa-star"></i></div>
           </div>
           <div class="product-status">
             ${swatchesHTML}
-            <span class="status-tag">${p.status}</span>
+            <span class="status-tag">${effectiveStatus}</span>
           </div>
         </div>
       </div>
@@ -816,7 +417,7 @@
       const productId = card?.dataset.id;
       if (!productId) return;
 
-      const found = MOUSE_PRODUCTS.find((item) => item.id === productId);
+      const found = getMouseProducts().find((item) => item.id === productId);
       if (found) {
         try {
           sessionStorage.setItem('pcx_preview_product', JSON.stringify(found));

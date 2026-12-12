@@ -136,6 +136,39 @@
       });
     }
 
+    const zoomBtn = document.getElementById('pdZoomBtn');
+    const lightboxEl = document.getElementById('pdLightbox');
+    const lightboxImg = document.getElementById('pdLightboxImg');
+    const lightboxClose = document.getElementById('pdLightboxClose');
+
+    if (zoomBtn && lightboxEl && lightboxImg) {
+      const closeLightbox = () => {
+        lightboxEl.classList.remove('is-open');
+        lightboxEl.setAttribute('aria-hidden', 'true');
+      };
+
+      zoomBtn.addEventListener('click', () => {
+        lightboxImg.src = currentImage;
+        lightboxImg.alt = product.name;
+        lightboxEl.classList.add('is-open');
+        lightboxEl.setAttribute('aria-hidden', 'false');
+      });
+
+      if (lightboxClose) {
+        lightboxClose.addEventListener('click', closeLightbox);
+      }
+
+      lightboxEl.addEventListener('click', (e) => {
+        if (e.target === lightboxEl) closeLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightboxEl.classList.contains('is-open')) {
+          closeLightbox();
+        }
+      });
+    }
+
     // 3. Điểm nổi bật dưới ảnh
     const highlightsBox = document.getElementById('pdHighlightsBox');
     const highlightsList = document.getElementById('pdHighlights');
