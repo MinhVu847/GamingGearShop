@@ -471,7 +471,9 @@
       id: 'bc-01',
       category: 'mousepad',
       categoryName: 'Lót Chuột',
-      categoryUrl: 'index.html#best-sellers',
+      categoryUrl: 'mousepadcategory.html',
+      padType: 'cloth',
+      speedType: 'balanced',
       name: 'Pulsar ParaControl V2',
       brand: 'Pulsar',
       subtitle: 'Lót chuột vải tốc độ trung bình (Medium Speed), kiểm soát chính xác',
@@ -533,7 +535,9 @@
       id: 'bc-03',
       category: 'mousepad',
       categoryName: 'Lót Chuột',
-      categoryUrl: 'index.html#best-sellers',
+      categoryUrl: 'mousepadcategory.html',
+      padType: 'cloth',
+      speedType: 'balanced',
       name: 'Artisan Ninja FX Zero',
       brand: 'Artisan',
       subtitle: 'Lót chuột vải cao cấp Made in Japan chuẩn Esports',
@@ -589,7 +593,9 @@
       id: 'bc-04',
       category: 'mousepad',
       categoryName: 'Lót Chuột',
-      categoryUrl: 'index.html#best-sellers',
+      categoryUrl: 'mousepadcategory.html',
+      padType: 'cloth',
+      speedType: 'control',
       name: 'Pulsar ParaBrake V2',
       brand: 'Pulsar',
       subtitle: 'Lót chuột vải chuyên Control lực dừng cao',
@@ -636,7 +642,9 @@
       id: 'mv-01',
       category: 'mousepad',
       categoryName: 'Lót Chuột Kính',
-      categoryUrl: 'index.html#new-arrivals',
+      categoryUrl: 'mousepadcategory.html',
+      padType: 'glass',
+      speedType: 'speed',
       name: '1337GEAR MIU Glass Mousepad',
       brand: '1337GEAR',
       subtitle: 'Lót chuột kính cường lực siêu mượt, độ bền vĩnh cửu',
@@ -682,7 +690,9 @@
       id: 'mv-02',
       category: 'mousepad',
       categoryName: 'Lót Chuột Kính',
-      categoryUrl: 'index.html#new-arrivals',
+      categoryUrl: 'mousepadcategory.html',
+      padType: 'glass',
+      speedType: 'speed',
       name: '1337gear SHION 紫苑 Glass Mousepad',
       brand: '1337GEAR',
       subtitle: 'Lót chuột kính cường lực phiên bản SHION giới hạn',
@@ -729,7 +739,9 @@
       id: 'mv-04',
       category: 'mousepad',
       categoryName: 'Lót Chuột',
-      categoryUrl: 'index.html#new-arrivals',
+      categoryUrl: 'mousepadcategory.html',
+      padType: 'cloth',
+      speedType: 'speed',
       name: 'Razer Gigantus V2 Pro L Speed',
       brand: 'Razer',
       subtitle: 'Lót chuột vải tốc độ cao cho game thủ FPS',
@@ -775,7 +787,8 @@
       id: 'pk-01',
       category: 'accessories',
       categoryName: 'Phụ Kiện Chuột',
-      categoryUrl: 'index.html#accessories-section',
+      categoryUrl: 'mouseAccessorycategory.html',
+      accessoryType: 'griptape',
       name: 'Corepad Soft Grips',
       brand: 'Corepad',
       subtitle: 'Miếng dán chống trượt chuột siêu bám tay cho Logitech G Pro X',
@@ -818,6 +831,866 @@
         { value: 'CNC', label: 'Cắt sẵn vừa khít' }
       ],
       relatedIds: ['pk-02', 'pk-03', 'mouse-01', 'mouse-02']
+    },
+    {
+      id: 'kb-01',
+      category: 'keyboard',
+      categoryName: 'Bàn Phím',
+      categoryUrl: 'keyboardcategory.html',
+      name: 'MelGeek MADE68 Pro+ 8K',
+      brand: 'MelGeek',
+      subtitle: 'Bàn phím cơ Hall Effect Rapid Trigger 0.01mm, Polling Rate 8000Hz',
+      layout: '65%',
+      switchType: 'he',
+      connection: 'wired-8k',
+      price: 3890000,
+      oldPrice: null,
+      rating: '5.0',
+      reviewCount: 28,
+      isNew: true,
+      badge: 'Hot',
+      badgeType: 'new',
+      specBadge: '68 phím · 8K',
+      specs: ['Hall Effect', 'Layout 65%', 'Rapid Trigger 0.01mm'],
+      stock: 12,
+      status: 'Sẵn hàng',
+      image: 'product/Keyboard/Melgeek/made 68 pro plus/melgeek-made68-pro-plus-8k-ban-phim-he-h-tr-rapid-trigger-1195493323.webp',
+      colors: [
+        {
+          label: 'Tiêu chuẩn',
+          hex: '#7c3aed',
+          img: 'product/Keyboard/Melgeek/made 68 pro plus/melgeek-made68-pro-plus-8k-ban-phim-he-h-tr-rapid-trigger-1195493323.webp'
+        }
+      ],
+      gallery: [
+        'product/Keyboard/Melgeek/made 68 pro plus/melgeek-made68-pro-plus-8k-ban-phim-he-h-tr-rapid-trigger-1195493323.webp'
+      ],
+      highlights: [
+        'Công nghệ Hall Effect hỗ trợ Rapid Trigger tùy chỉnh sâu tới 0.01mm, Zero Dead Zone',
+        'Polling Rate 8000Hz và Scan Rate 16000Hz cho độ trễ chỉ 0.125ms',
+        'Hỗ trợ Snap Tap, SOCD, DKS và Single-key Reverse Stop tối ưu game FPS',
+        'Plate FR4 mạ vàng kết hợp 4 lớp tiêu âm và đèn LED RGB sáng hơn 65%'
+      ],
+      tagline: 'Tốc độ 8K và độ chính xác 0.01mm cho đấu trường FPS',
+      taglineDesc: 'MelGeek MADE68 Pro+ 8K nâng cấp toàn diện từ plate FR4 mạ vàng đến hệ thống LED RGB rực rỡ, cùng phần mềm MelGeek HIVE trực quan.',
+      detailSpecs: [
+        { label: 'Layout', value: '65% (68 phím)' },
+        { label: 'Switch', value: 'Magnetic Hall Effect (Hot-swap)' },
+        { label: 'Polling / Scan Rate', value: '8000Hz / 16000Hz (0.125ms)' },
+        { label: 'Rapid Trigger', value: '0.01mm – 4.0mm (Zero Dead Zone)' },
+        { label: 'Plate & Tiêu âm', value: 'FR4 mạ vàng · 4 lớp foam tiêu âm' },
+        { label: 'Kết nối', value: 'Có dây USB Type-C' },
+        { label: 'Bảo hành', value: '12 tháng chính hãng' }
+      ],
+      keyMetrics: [
+        { value: '0.01mm', label: 'Độ nhạy Rapid Trigger' },
+        { value: '8000Hz', label: 'Polling Rate thực' },
+        { value: '0.125ms', label: 'Độ trễ siêu thấp' }
+      ],
+      featureBlocks: [
+        {
+          title: 'Rapid Trigger 0.01mm & Snap Tap chuyên nghiệp',
+          desc: 'Kích hoạt và reset phím tức thì ngay khi nhấc nhẹ ngón tay, giúp thực hiện những pha counter-strafe chuẩn xác trong Valorant và CS2.',
+          image: 'product/Keyboard/Melgeek/made 68 pro plus/melgeek-made68-pro-plus-8k-ban-phim-he-h-tr-rapid-trigger-1195493323.webp'
+        }
+      ],
+      relatedIds: ['kb-02', 'kb-04', 'kb-03', 'kb-acc-01']
+    },
+    {
+      id: 'kb-02',
+      category: 'keyboard',
+      categoryName: 'Bàn Phím',
+      categoryUrl: 'keyboardcategory.html',
+      name: 'MelGeek MADE68 Ultra V2',
+      brand: 'MelGeek',
+      subtitle: 'Bàn phím HE cao cấp vỏ nhôm CNC, ốp Carbon, 360° RGB & Polling 8K',
+      layout: '65%',
+      switchType: 'he',
+      connection: 'wired-8k',
+      price: 5890000,
+      oldPrice: 6990000,
+      rating: '5.0',
+      reviewCount: 16,
+      isNew: true,
+      badge: '-16%',
+      badgeType: 'sale',
+      specBadge: 'Nhôm CNC · 8K',
+      specs: ['Nhôm CNC 6063', 'Layout 65%', 'AI Hive 2.0'],
+      stock: 6,
+      status: 'Sẵn hàng',
+      image: 'product/Keyboard/Melgeek/made 68 ultra v2/melgeek-made68-ultra-v2-ban-phim-he-case-nhom-kem-rapid-trigger-va-polling-8k-1234608563.webp',
+      colors: [
+        {
+          label: 'Phiên bản 1',
+          hex: '#1e293b',
+          img: 'product/Keyboard/Melgeek/made 68 ultra v2/melgeek-made68-ultra-v2-ban-phim-he-case-nhom-kem-rapid-trigger-va-polling-8k-1234608563.webp'
+        },
+        {
+          label: 'Phiên bản 2',
+          hex: '#64748b',
+          img: 'product/Keyboard/Melgeek/made 68 ultra v2/melgeek-made68-ultra-v2-ban-phim-he-case-nhom-kem-rapid-trigger-va-polling-8k-1234608565.webp'
+        }
+      ],
+      gallery: [
+        'product/Keyboard/Melgeek/made 68 ultra v2/melgeek-made68-ultra-v2-ban-phim-he-case-nhom-kem-rapid-trigger-va-polling-8k-1234608563.webp',
+        'product/Keyboard/Melgeek/made 68 ultra v2/melgeek-made68-ultra-v2-ban-phim-he-case-nhom-kem-rapid-trigger-va-polling-8k-1234608565.webp'
+      ],
+      highlights: [
+        'Vỏ nhôm CNC 6063 nguyên khối kết hợp tấm ốp hông Forged Carbon siêu sang',
+        'Thanh đèn LED RGB 360° Panoramic Light Bar hỗ trợ đồng bộ game qua AI Hive 2.0',
+        'Kiến trúc Multi-MCU phân tán, Polling Rate 8000Hz và Rapid Trigger 0.01mm',
+        'Cấu trúc Gasket Mount cùng 6 lớp foam tiêu âm cho âm thanh gõ chắc gọn'
+      ],
+      tagline: 'Đỉnh cao bàn phím Hall Effect vỏ nhôm CNC',
+      taglineDesc: 'MADE68 Ultra V2 kết hợp hiệu năng thi đấu Esports 8000Hz với thiết kế cơ khí cao cấp, keycap PBT Doubleshot và switch từ tính TTC KOM / Flip King.',
+      detailSpecs: [
+        { label: 'Layout', value: '65% (68 phím)' },
+        { label: 'Chất liệu vỏ', value: 'Nhôm CNC 6063 + Forged Carbon' },
+        { label: 'Switch', value: 'TTC KOM / Flip King Magnetic (HE)' },
+        { label: 'Polling Rate', value: '8000Hz (0.125ms) · Multi-MCU' },
+        { label: 'Keycap', value: 'PBT Doubleshot' },
+        { label: 'Trọng lượng', value: '~1.050g' },
+        { label: 'Bảo hành', value: '24 tháng chính hãng' }
+      ],
+      keyMetrics: [
+        { value: 'CNC 6063', label: 'Vỏ nhôm nguyên khối' },
+        { value: '0.01mm', label: 'Rapid Trigger siêu nhạy' },
+        { value: '8000Hz', label: 'Multi-MCU 8K' }
+      ],
+      featureBlocks: [
+        {
+          title: 'Vỏ nhôm CNC & LED RGB 360° Panoramic',
+          desc: 'Thiết kế công nghiệp sắc sảo với khung nhôm 6063, tấm carbon và dải đèn LED bao quanh đồng bộ theo sự kiện trong game.',
+          image: 'product/Keyboard/Melgeek/made 68 ultra v2/melgeek-made68-ultra-v2-ban-phim-he-case-nhom-kem-rapid-trigger-va-polling-8k-1234608563.webp'
+        },
+        {
+          title: 'Cấu trúc Gasket Mount 6 lớp tiêu âm',
+          desc: 'Loại bỏ hoàn toàn tiếng vọng kim loại, mang lại cảm giác gõ đầm chắc và âm thanh tinh tế.',
+          image: 'product/Keyboard/Melgeek/made 68 ultra v2/melgeek-made68-ultra-v2-ban-phim-he-case-nhom-kem-rapid-trigger-va-polling-8k-1234608565.webp'
+        }
+      ],
+      relatedIds: ['kb-01', 'kb-04', 'kb-03', 'kb-acc-02']
+    },
+    {
+      id: 'kb-03',
+      category: 'keyboard',
+      categoryName: 'Bàn Phím',
+      categoryUrl: 'keyboardcategory.html',
+      name: 'MelGeek O2 Low-Profile',
+      brand: 'MelGeek',
+      subtitle: 'Bàn phím cơ Low-Profile Tri-Mode vỏ trong suốt tối giản, hỗ trợ Mac & Win',
+      layout: '75%',
+      switchType: 'mechanical',
+      connection: 'tri-mode',
+      price: 3790000,
+      oldPrice: null,
+      rating: '4.9',
+      reviewCount: 21,
+      isNew: true,
+      badge: 'Mới',
+      badgeType: 'new',
+      specBadge: '75% · Tri-mode',
+      specs: ['Low-Profile', 'Layout 75%', 'Tri-Mode'],
+      stock: 10,
+      status: 'Sẵn hàng',
+      image: 'product/Keyboard/Melgeek/O2/melgeek-o2-ban-phim-low-profile-tri-mode-trong-su-t-1256061288.webp',
+      colors: [
+        {
+          label: 'Trong suốt',
+          hex: '#e2e8f0',
+          img: 'product/Keyboard/Melgeek/O2/melgeek-o2-ban-phim-low-profile-tri-mode-trong-su-t-1256061288.webp'
+        }
+      ],
+      gallery: [
+        'product/Keyboard/Melgeek/O2/melgeek-o2-ban-phim-low-profile-tri-mode-trong-su-t-1256061288.webp'
+      ],
+      highlights: [
+        'Thiết kế siêu mỏng Low-Profile kết hợp khung nhôm và nhựa PC trong suốt tinh tế',
+        '3 chế độ kết nối Tri-Mode: USB Type-C, Wireless 2.4GHz và Bluetooth đa thiết bị',
+        'Switch cơ Kailh Sunshine Linear kết hợp Gasket Mount và foam Poron cực êm',
+        'Chân đế nam châm tháo rời 2 góc nghiêng (3.5° / 5°), tối ưu cho cả macOS và Windows'
+      ],
+      tagline: 'Siêu mỏng trong suốt, mượt mà từng cú chạm',
+      taglineDesc: 'MelGeek O2 mang ngôn ngữ thiết kế tối giản hiện đại, trọng lượng nhẹ 650g dễ dàng mang theo làm việc và giải trí mọi nơi.',
+      detailSpecs: [
+        { label: 'Layout', value: '75% (83 phím)' },
+        { label: 'Switch', value: 'Kailh Sunshine Linear (Low-Profile)' },
+        { label: 'Kết nối', value: 'Tri-Mode (2.4GHz / Bluetooth / USB-C)' },
+        { label: 'Keycap', value: 'PBT chống bám mồ hôi' },
+        { label: 'Trọng lượng', value: '650g' },
+        { label: 'Tương thích', value: 'macOS / Windows / Linux' },
+        { label: 'Bảo hành', value: '12 tháng chính hãng' }
+      ],
+      keyMetrics: [
+        { value: '650g', label: 'Siêu mỏng nhẹ' },
+        { value: 'Tri-Mode', label: 'Kết nối 3 chế độ' },
+        { value: '83 phím', label: 'Layout 75% gọn gàng' }
+      ],
+      featureBlocks: [
+        {
+          title: 'Vỏ Polycarbonate trong suốt & Khung nhôm cao cấp',
+          desc: 'Độ truyền sáng cao tôn lên dải LED RGB tinh tế, phù hợp hoàn hảo cho góc setup tối giản.',
+          image: 'product/Keyboard/Melgeek/O2/melgeek-o2-ban-phim-low-profile-tri-mode-trong-su-t-1256061288.webp'
+        }
+      ],
+      relatedIds: ['kb-01', 'kb-02', 'kb-04', 'kb-acc-02']
+    },
+    {
+      id: 'kb-04',
+      category: 'keyboard',
+      categoryName: 'Bàn Phím',
+      categoryUrl: 'keyboardcategory.html',
+      name: 'MelGeek REAL67',
+      brand: 'MelGeek',
+      subtitle: 'Bàn phím Hall Effect 67 phím có cụm điều hướng, Rapid Trigger & 8K Polling',
+      layout: '65%',
+      switchType: 'he',
+      connection: 'wired-8k',
+      price: 3190000,
+      oldPrice: 3450000,
+      rating: '4.9',
+      reviewCount: 34,
+      isNew: false,
+      badge: '-8%',
+      badgeType: 'sale',
+      specBadge: '67 phím · 8K',
+      specs: ['Hall Effect', 'Layout 65%', '16K Scan Rate'],
+      stock: 14,
+      status: 'Sẵn hàng',
+      image: 'product/Keyboard/Melgeek/real 67/ban-phim-he-melgeek-real67-h-tr-rapid-trigger-1170307920.webp',
+      colors: [
+        {
+          label: 'Tiêu chuẩn',
+          hex: '#334155',
+          img: 'product/Keyboard/Melgeek/real 67/ban-phim-he-melgeek-real67-h-tr-rapid-trigger-1170307920.webp'
+        }
+      ],
+      gallery: [
+        'product/Keyboard/Melgeek/real 67/ban-phim-he-melgeek-real67-h-tr-rapid-trigger-1170307920.webp'
+      ],
+      highlights: [
+        'Layout 67 phím nhỏ gọn nhưng vẫn giữ cụm phím mũi tên độc lập tiện dụng',
+        'Polling Rate 8K và Scan Rate 16K với độ trễ chỉ 0.125ms',
+        'Hỗ trợ Rapid Trigger, Snap Tap, 4-in-1 Keystroke tùy biến qua MelGeek Hive',
+        'Side plate tháo rời phong cách DIY cùng hot-swap switch nam châm TTC'
+      ],
+      tagline: 'Hiệu năng Hall Effect 8K trong tầm giá dễ tiếp cận',
+      taglineDesc: 'MelGeek REAL67 mang lại tốc độ phản hồi tức thì của switch từ tính cùng khả năng cá nhân hóa side panel độc đáo.',
+      detailSpecs: [
+        { label: 'Layout', value: '65% (67 phím)' },
+        { label: 'Switch', value: 'TTC Tai E / Sacred Heart KOM (HE)' },
+        { label: 'Polling / Scan Rate', value: '8000Hz / 16000Hz (0.125ms)' },
+        { label: 'Keycap', value: 'Cherry Profile PBT Doubleshot / PC' },
+        { label: 'Trọng lượng', value: '~940g' },
+        { label: 'Kết nối', value: 'Có dây USB Type-C' },
+        { label: 'Bảo hành', value: '12 tháng chính hãng' }
+      ],
+      keyMetrics: [
+        { value: '16K', label: 'Scan Rate siêu nhanh' },
+        { value: '0.125ms', label: 'Độ trễ phản hồi' },
+        { value: '67 phím', label: 'Gọn nhẹ đủ mũi tên' }
+      ],
+      featureBlocks: [
+        {
+          title: 'Hot-swap Magnetic Switch & Rapid Trigger',
+          desc: 'Tùy chỉnh điểm nhận phím linh hoạt trên từng phím qua web app MelGeek Hive mà không cần cài đặt phần mềm nặng máy.',
+          image: 'product/Keyboard/Melgeek/real 67/ban-phim-he-melgeek-real67-h-tr-rapid-trigger-1170307920.webp'
+        }
+      ],
+      relatedIds: ['kb-01', 'kb-02', 'kb-03', 'kb-acc-01']
+    },
+    {
+      id: 'kb-acc-01',
+      category: 'keyboard-accessory',
+      categoryName: 'Phụ Kiện Phím',
+      categoryUrl: 'keyboardAccessorycategory.html',
+      accessoryType: 'keycap',
+      name: 'Glorious GPBT Pink Grapefruit',
+      brand: 'Glorious',
+      subtitle: 'Bộ keycap PBT Dye-Sub 143 phím tông hồng bưởi nổi bật',
+      price: 890000,
+      oldPrice: null,
+      rating: '5.0',
+      reviewCount: 15,
+      isNew: false,
+      badge: null,
+      badgeType: null,
+      specBadge: '143 phím',
+      specs: ['Nhựa PBT', 'Cherry Profile', '143 phím'],
+      stock: 18,
+      status: 'Sẵn hàng',
+      image: 'product/Keyboard accessories/Keycap/Glorious/Glorious GPBT Pink Grapefruit/b-keycap-glorious-gpbt-pink-grapefruit-143-phim-37337293619445.avif',
+      colors: [
+        {
+          label: 'Pink Grapefruit',
+          hex: '#fb7185',
+          img: 'product/Keyboard accessories/Keycap/Glorious/Glorious GPBT Pink Grapefruit/b-keycap-glorious-gpbt-pink-grapefruit-143-phim-37337293619445.avif'
+        }
+      ],
+      gallery: [
+        'product/Keyboard accessories/Keycap/Glorious/Glorious GPBT Pink Grapefruit/b-keycap-glorious-gpbt-pink-grapefruit-143-phim-37337293619445.avif',
+        'product/Keyboard accessories/Keycap/Glorious/Glorious GPBT Pink Grapefruit/b-keycap-glorious-gpbt-pink-grapefruit-143-phim-37337293652213.avif',
+        'product/Keyboard accessories/Keycap/Glorious/Glorious GPBT Pink Grapefruit/b-keycap-glorious-gpbt-pink-grapefruit-143-phim-37337293848821.avif'
+      ],
+      highlights: [
+        'Chất liệu nhựa PBT dày dặn chống bóng, bền màu theo thời gian',
+        'Đầy đủ 143 phím tương thích hầu hết các layout 60%, 65%, 75%, TKL và Fullsize'
+      ],
+      tagline: 'Làm mới góc setup với sắc hồng cá tính',
+      taglineDesc: 'Bộ keycap Glorious GPBT mang lại cảm giác gõ đầm tay và âm thanh trầm ấm hơn.',
+      detailSpecs: [
+        { label: 'Thương hiệu', value: 'Glorious' },
+        { label: 'Số lượng phím', value: '143 phím' },
+        { label: 'Chất liệu', value: 'PBT Dye-Sub' }
+      ],
+      keyMetrics: [
+        { value: '143', label: 'Phím đầy đủ layout' },
+        { value: 'PBT', label: 'Chống bóng dầu' }
+      ],
+      relatedIds: ['kb-01', 'kb-04', 'kb-acc-02']
+    },
+    {
+      id: 'kb-acc-02',
+      category: 'keyboard-accessory',
+      categoryName: 'Phụ Kiện Phím',
+      categoryUrl: 'keyboardAccessorycategory.html',
+      accessoryType: 'bag',
+      name: 'Túi đựng bàn phím cơ PCX',
+      brand: 'Phong Cách Xanh',
+      subtitle: 'Túi chống sốc chuyên dụng cho bàn phím cơ layout 65% – 75%',
+      price: 350000,
+      oldPrice: null,
+      rating: '4.9',
+      reviewCount: 42,
+      isNew: false,
+      badge: null,
+      badgeType: null,
+      specBadge: 'Chống sốc',
+      specs: ['Vải EVA cứng', 'Ngăn đựng cáp', 'Gọn nhẹ'],
+      stock: 25,
+      status: 'Sẵn hàng',
+      image: 'product/Keyboard accessories/Túi đựng/Phong Cách Xanh PCX/tui-d-ng-ban-phim-c-pcx-den-xam-1159774042.avif',
+      colors: [
+        {
+          label: 'Đen Xám',
+          hex: '#374151',
+          img: 'product/Keyboard accessories/Túi đựng/Phong Cách Xanh PCX/tui-d-ng-ban-phim-c-pcx-den-xam-1159774042.avif'
+        }
+      ],
+      gallery: [
+        'product/Keyboard accessories/Túi đựng/Phong Cách Xanh PCX/tui-d-ng-ban-phim-c-pcx-den-xam-1159774042.avif',
+        'product/Keyboard accessories/Túi đựng/Phong Cách Xanh PCX/tui-d-ng-ban-phim-c-pcx-den-xam-1159774045.avif',
+        'product/Keyboard accessories/Túi đựng/Phong Cách Xanh PCX/tui-d-ng-ban-phim-c-pcx-den-xam-1159774047.avif'
+      ],
+      highlights: [
+        'Lớp vỏ cứng cáp bảo vệ bàn phím an toàn khi di chuyển',
+        'Trang bị ngăn lưới bên trong đựng dây cáp và dongle tiện lợi'
+      ],
+      tagline: 'Bảo vệ bàn phím yêu thích trên mọi hành trình',
+      taglineDesc: 'Thiết kế vừa vặn cho các mẫu bàn phím 65% và 75% như MelGeek MADE68, REAL67 hay O2.',
+      detailSpecs: [
+        { label: 'Thương hiệu', value: 'Phong Cách Xanh' },
+        { label: 'Tương thích', value: 'Bàn phím 60% / 65% / 75%' }
+      ],
+      keyMetrics: [
+        { value: 'EVA', label: 'Chống sốc tối ưu' },
+        { value: '65-75%', label: 'Tương thích đa dạng' }
+      ],
+      relatedIds: ['kb-01', 'kb-03', 'kb-acc-01']
+    },
+    {
+      id: 'mv-05',
+      category: 'mousepad',
+      categoryName: 'Lót Chuột Kính',
+      categoryUrl: 'mousepadcategory.html',
+      padType: 'glass',
+      speedType: 'speed',
+      name: 'ESPTiger Orchid Glass Mousepad',
+      brand: 'ESPTiger',
+      subtitle: 'Lót chuột kính cường lực Micro-Etched siêu mỏng 1.7mm kèm hộp Briefcase',
+      price: 3090000,
+      oldPrice: null,
+      rating: '5.0',
+      reviewCount: 11,
+      isNew: true,
+      badge: 'Mới',
+      badgeType: 'new',
+      specBadge: 'Glass · 1.7mm',
+      specs: ['Micro-Etched', '490x420mm', 'Đế Silicone'],
+      stock: 6,
+      status: 'Sẵn hàng',
+      image: 'product/Mouse pad/Glass mousepad/ESPTiger Orchid/esptiger-orchid-lot-chu-t-kinh-c-ng-l-c-1258208774.avif',
+      colors: [
+        {
+          label: 'Orchid',
+          hex: '#a855f7',
+          img: 'product/Mouse pad/Glass mousepad/ESPTiger Orchid/esptiger-orchid-lot-chu-t-kinh-c-ng-l-c-1258208774.avif'
+        }
+      ],
+      gallery: [
+        'product/Mouse pad/Glass mousepad/ESPTiger Orchid/esptiger-orchid-lot-chu-t-kinh-c-ng-l-c-1258208774.avif',
+        'product/Mouse pad/Glass mousepad/ESPTiger Orchid/esptiger-orchid-lot-chu-t-kinh-c-ng-l-c-1258208775.avif',
+        'product/Mouse pad/Glass mousepad/ESPTiger Orchid/esptiger-orchid-lot-chu-t-kinh-c-ng-l-c-1258208777.avif',
+        'product/Mouse pad/Glass mousepad/ESPTiger Orchid/esptiger-orchid-lot-chu-t-kinh-c-ng-l-c-1258208778.avif'
+      ],
+      highlights: [
+        'Bề mặt kính cường lực 1mm xử lý vi cấu trúc Micro-Etched cho tracking siêu mượt',
+        'Tổng độ dày chỉ 1.7mm với cạnh bo tròn 2.5D CNC không gây cấn cổ tay',
+        'Đế silicone đúc nguyên khối bám dính tuyệt đối trên mọi mặt bàn',
+        'Tặng kèm vali đựng Briefcase, 8 loại feet chuột trải nghiệm và tấm Acrylic Art'
+      ],
+      tagline: 'Siêu mỏng 1.7mm, lướt mượt không ma sát tĩnh',
+      taglineDesc: 'ESPTiger Orchid là mẫu lót chuột kính cao cấp tối ưu cho những pha flick, tracking và micro-adjust chuẩn xác.',
+      detailSpecs: [
+        { label: 'Thương hiệu', value: 'ESPTiger' },
+        { label: 'Kích thước', value: '490 x 420 mm' },
+        { label: 'Độ dày', value: '1.7mm (Kính 1mm + Đế Silicone)' },
+        { label: 'Bề mặt', value: 'Kính cường lực Micro-Etched' },
+        { label: 'Viền kính', value: 'Bo tròn 2.5D CNC' }
+      ],
+      keyMetrics: [
+        { value: '1.7mm', label: 'Độ dày siêu mỏng' },
+        { value: '490x420', label: 'Size gaming chuẩn' },
+        { value: '8 bộ', label: 'Feet tặng kèm' }
+      ],
+      relatedIds: ['mv-01', 'mv-02', 'bc-03', 'mouse-01']
+    },
+    {
+      id: 'pk-02',
+      category: 'accessories',
+      categoryName: 'Phụ Kiện Chuột',
+      categoryUrl: 'mouseAccessorycategory.html',
+      accessoryType: 'feet',
+      name: 'Corepad Skatez Ctrl GPX',
+      brand: 'Corepad',
+      subtitle: 'Feet chuột PTFE thiên hướng Control cho Logitech G Pro X Superlight (2 bộ)',
+      price: 250000,
+      oldPrice: null,
+      rating: '5.0',
+      reviewCount: 22,
+      isNew: false,
+      badge: null,
+      badgeType: null,
+      specBadge: 'Control · 2 bộ',
+      specs: ['PTFE Control', 'Bo cạnh tròn', 'Tặng 2 bộ'],
+      stock: 25,
+      status: 'Sẵn hàng',
+      image: 'product/Mouse accessories/spl1/2-b-feet-chu-t-ptfe-corepad-skatez-ctrl-logitech-g-pro-x-superlight-wireless-38178851225845.webp',
+      colors: [
+        {
+          label: 'Trắng PTFE',
+          hex: '#f8fafc',
+          img: 'product/Mouse accessories/spl1/2-b-feet-chu-t-ptfe-corepad-skatez-ctrl-logitech-g-pro-x-superlight-wireless-38178851225845.webp'
+        }
+      ],
+      gallery: [
+        'product/Mouse accessories/spl1/2-b-feet-chu-t-ptfe-corepad-skatez-ctrl-logitech-g-pro-x-superlight-wireless-38178851225845.webp'
+      ],
+      highlights: [
+        'Chất liệu PTFE xử lý nhiệt giúp tăng độ kiểm soát và lực dừng (Stopping Power)',
+        'Mép feet bo tròn hạn chế cào xước bề mặt lót chuột vải',
+        'Đóng gói 2 bộ trong 1 hộp kèm khăn lau cồn vệ sinh đáy chuột'
+      ],
+      tagline: 'Kiểm soát chuẩn xác từng pha kê tâm',
+      taglineDesc: 'Lựa chọn nâng cấp feet chuột hàng đầu cho người dùng Logitech G Pro X Superlight.',
+      detailSpecs: [
+        { label: 'Thương hiệu', value: 'Corepad (Đức)' },
+        { label: 'Tương thích', value: 'Logitech G Pro X Superlight' },
+        { label: 'Số lượng', value: '2 bộ / hộp' }
+      ],
+      keyMetrics: [
+        { value: 'Control', label: 'Thiên kiểm soát' },
+        { value: '2 bộ', label: 'Trong 1 hộp' }
+      ],
+      relatedIds: ['pk-01', 'pk-03', 'pk-04', 'bc-03']
+    },
+    {
+      id: 'pk-03',
+      category: 'accessories',
+      categoryName: 'Phụ Kiện Chuột',
+      categoryUrl: 'mouseAccessorycategory.html',
+      accessoryType: 'feet',
+      name: 'Corepad Skatez Pro GPX2',
+      brand: 'Corepad',
+      subtitle: 'Feet chuột PTFE nguyên chất mượt mà cho GPX2 & Superstrike (2 bộ)',
+      price: 260000,
+      oldPrice: null,
+      rating: '5.0',
+      reviewCount: 19,
+      isNew: false,
+      badge: 'Best Seller',
+      badgeType: 'new',
+      specBadge: 'Pro · Speed',
+      specs: ['100% PTFE', 'Lướt mượt', '2 bộ / hộp'],
+      stock: 20,
+      status: 'Sẵn hàng',
+      image: 'product/Mouse accessories/spstr/corepad-skatez-pro-logitech-g-pro-x2-superstrike-pro-x-superlight-2-wireless-2-b-1224157680.webp',
+      colors: [
+        {
+          label: 'Trắng PTFE',
+          hex: '#f8fafc',
+          img: 'product/Mouse accessories/spstr/corepad-skatez-pro-logitech-g-pro-x2-superstrike-pro-x-superlight-2-wireless-2-b-1224157680.webp'
+        }
+      ],
+      gallery: [
+        'product/Mouse accessories/spstr/corepad-skatez-pro-logitech-g-pro-x2-superstrike-pro-x-superlight-2-wireless-2-b-1224157680.webp'
+      ],
+      highlights: [
+        '100% PTFE nguyên chất không pha tạp mang lại cảm giác lướt mượt mà ổn định',
+        'Tương thích Logitech G Pro X Superlight 2 và Pro X2 Superstrike'
+      ],
+      tagline: 'Nâng cấp độ mượt tức thì cho chuột thi đấu',
+      taglineDesc: 'Thay thế feet zin mỏng manh bằng Corepad Skatez Pro chuẩn Đức.',
+      detailSpecs: [
+        { label: 'Thương hiệu', value: 'Corepad (Đức)' },
+        { label: 'Tương thích', value: 'G Pro X Superlight 2 / Superstrike' },
+        { label: 'Số lượng', value: '2 bộ / hộp' }
+      ],
+      keyMetrics: [
+        { value: '100%', label: 'PTFE nguyên chất' },
+        { value: '2 bộ', label: 'Trong 1 hộp' }
+      ],
+      relatedIds: ['pk-01', 'pk-02', 'pk-04', 'mouse-02']
+    },
+    {
+      id: 'pk-04',
+      category: 'accessories',
+      categoryName: 'Phụ Kiện Chuột',
+      categoryUrl: 'mouseAccessorycategory.html',
+      accessoryType: 'feet',
+      name: 'Corepad Skatez Ctrl GPX2',
+      brand: 'Corepad',
+      subtitle: 'Feet chuột kiểm soát độ chính xác cao cho GPX2 & Superstrike (2 bộ)',
+      price: 260000,
+      oldPrice: null,
+      rating: '5.0',
+      reviewCount: 15,
+      isNew: false,
+      badge: null,
+      badgeType: null,
+      specBadge: 'Control · GPX2',
+      specs: ['PTFE Control', 'Chính xác cao', '2 bộ / hộp'],
+      stock: 18,
+      status: 'Sẵn hàng',
+      image: 'product/Mouse accessories/spstr/corepad-skatez-ctrl-logitech-g-pro-x2-superstrike-pro-x-superlight-2-2-b-1224157681.webp',
+      colors: [
+        {
+          label: 'Trắng PTFE',
+          hex: '#f8fafc',
+          img: 'product/Mouse accessories/spstr/corepad-skatez-ctrl-logitech-g-pro-x2-superstrike-pro-x-superlight-2-2-b-1224157681.webp'
+        }
+      ],
+      gallery: [
+        'product/Mouse accessories/spstr/corepad-skatez-ctrl-logitech-g-pro-x2-superstrike-pro-x-superlight-2-2-b-1224157681.webp'
+      ],
+      highlights: [
+        'Giảm độ trơn trượt quá mức trên lót chuột tốc độ cao, giúp dừng tâm chắc chắn',
+        'Cắt CNC chuẩn xác theo khuôn đáy chuột GPX2 & Pro X2 Superstrike'
+      ],
+      tagline: 'Tăng lực hãm, giữ tâm ổn định hơn',
+      taglineDesc: 'Phiên bản Ctrl của Corepad giúp bạn kiểm soát chuột dễ dàng trong các pha bắn tầm xa.',
+      detailSpecs: [
+        { label: 'Thương hiệu', value: 'Corepad (Đức)' },
+        { label: 'Tương thích', value: 'G Pro X Superlight 2 / Superstrike' },
+        { label: 'Số lượng', value: '2 bộ / hộp' }
+      ],
+      keyMetrics: [
+        { value: 'Control', label: 'Tối ưu lực dừng' },
+        { value: '2 bộ', label: 'Trong 1 hộp' }
+      ],
+      relatedIds: ['pk-03', 'pk-01', 'pk-02', 'bc-04']
+    },
+    {
+      id: 'hs-01',
+      category: 'headset',
+      categoryName: 'Tai Nghe',
+      categoryUrl: 'headphonescategory.html',
+      formType: 'over-ear',
+      connection: 'wired',
+      name: 'HyperX Cloud III',
+      brand: 'HyperX',
+      subtitle: 'Tai nghe chụp tai gaming có dây Driver 53mm, DTS Spatial Audio & Mic khử ồn',
+      price: 1990000,
+      oldPrice: 2440000,
+      rating: '4.9',
+      reviewCount: 47,
+      isNew: false,
+      badge: '-18%',
+      badgeType: 'sale',
+      specBadge: 'Over-Ear · 53mm',
+      specs: ['Driver 53mm', 'DTS Spatial Audio', '3.5mm / USB-C'],
+      stock: 16,
+      status: 'Sẵn hàng',
+      image: 'product/headphone/HyperX/HyperX Cloud III/hyperx-cloud-iii-1201660522.avif',
+      colors: [
+        {
+          label: 'Đen Đỏ',
+          hex: '#dc2626',
+          img: 'product/headphone/HyperX/HyperX Cloud III/hyperx-cloud-iii-1201660522.avif'
+        },
+        {
+          label: 'Đen',
+          hex: '#111827',
+          img: 'product/headphone/HyperX/HyperX Cloud III/hyperx-cloud-iii-1229634656.avif'
+        }
+      ],
+      gallery: [
+        'product/headphone/HyperX/HyperX Cloud III/hyperx-cloud-iii-1201660522.avif',
+        'product/headphone/HyperX/HyperX Cloud III/hyperx-cloud-iii-1201660523.avif',
+        'product/headphone/HyperX/HyperX Cloud III/hyperx-cloud-iii-1201660525.avif',
+        'product/headphone/HyperX/HyperX Cloud III/hyperx-cloud-iii-1201660526.avif',
+        'product/headphone/HyperX/HyperX Cloud III/hyperx-cloud-iii-1229634656.avif'
+      ],
+      highlights: [
+        'Driver 53mm đặt góc nghiêng tái tạo âm trường rộng và định vị tiếng bước chân chuẩn xác',
+        'Đệm tai mút hoạt tính HyperX Signature Comfort đeo êm ái suốt nhiều giờ',
+        'Micro 10mm khử ồn kèm đèn LED báo trạng thái mute trên thân mic',
+        'Hỗ trợ jack 3.5mm cùng đầu chuyển USB-C và USB-A đa nền tảng'
+      ],
+      tagline: 'Di sản thoải mái và âm thanh chiến thuật từ HyperX',
+      taglineDesc: 'HyperX Cloud III nâng cấp toàn diện từ driver 53mm đến micro khử ồn 10mm và công nghệ DTS Headphone:X Spatial Audio.',
+      detailSpecs: [
+        { label: 'Kiểu dáng', value: 'Chụp tai (Over-Ear)' },
+        { label: 'Driver', value: '53mm Neodymium đặt góc nghiêng' },
+        { label: 'Âm thanh vòm', value: 'DTS Headphone:X Spatial Audio' },
+        { label: 'Kết nối', value: '3.5mm / USB-C / USB-A' },
+        { label: 'Bảo hành', value: '24 tháng chính hãng' }
+      ],
+      keyMetrics: [
+        { value: '53mm', label: 'Driver góc nghiêng' },
+        { value: 'DTS:X', label: 'Âm thanh không gian' },
+        { value: '10mm', label: 'Mic khử ồn LED' }
+      ],
+      relatedIds: ['hs-02', 'hs-03', 'hs-04', 'hs-05']
+    },
+    {
+      id: 'hs-02',
+      category: 'headset',
+      categoryName: 'Tai Nghe',
+      categoryUrl: 'headphonescategory.html',
+      formType: 'in-ear',
+      connection: 'wired',
+      name: 'HyperX Cloud Earbuds III',
+      brand: 'HyperX',
+      subtitle: 'Tai nghe nhét tai gaming Driver 14mm, jack 3.5mm gập 90° & hộp đựng cứng',
+      price: 890000,
+      oldPrice: null,
+      rating: '4.8',
+      reviewCount: 29,
+      isNew: true,
+      badge: 'Mới',
+      badgeType: 'new',
+      specBadge: 'In-Ear · 14mm',
+      specs: ['Driver 14mm', 'Jack 3.5mm 90°', '4 size Eartips'],
+      stock: 22,
+      status: 'Sẵn hàng',
+      image: 'product/headphone/HyperX/HyperX Cloud Earbud III/hyperx-cloud-earbud-iii-tai-nghe-in-ear-jack-3-5mm-1231269439.avif',
+      colors: [
+        {
+          label: 'Đen Đỏ',
+          hex: '#dc2626',
+          img: 'product/headphone/HyperX/HyperX Cloud Earbud III/hyperx-cloud-earbud-iii-tai-nghe-in-ear-jack-3-5mm-1231269439.avif'
+        }
+      ],
+      gallery: [
+        'product/headphone/HyperX/HyperX Cloud Earbud III/hyperx-cloud-earbud-iii-tai-nghe-in-ear-jack-3-5mm-1231269439.avif',
+        'product/headphone/HyperX/HyperX Cloud Earbud III/hyperx-cloud-earbud-iii-tai-nghe-in-ear-jack-3-5mm-1231269440.avif',
+        'product/headphone/HyperX/HyperX Cloud Earbud III/hyperx-cloud-earbud-iii-tai-nghe-in-ear-jack-3-5mm-1231269441.avif',
+        'product/headphone/HyperX/HyperX Cloud Earbud III/hyperx-cloud-earbud-iii-tai-nghe-in-ear-jack-3-5mm-1231269442.avif'
+      ],
+      highlights: [
+        'Driver Dynamic 14mm tinh chỉnh cho game FPS và thiết bị cầm tay',
+        'Trọng lượng siêu nhẹ ~21g, đi kèm 4 cặp nút tai silicone (XS–L)',
+        'Jack 3.5mm gập góc 90° không vướng tay khi chơi game mobile hoặc handheld',
+        'Tích hợp micro đa hướng và phím điều khiển trên dây cùng hộp đựng chống sốc'
+      ],
+      tagline: 'Nhẹ gọn tối đa, chiến game mọi lúc mọi nơi',
+      taglineDesc: 'HyperX Cloud Earbuds III mang lại sự thoải mái vượt trội cho game thủ không thích đeo tai nghe chụp tai nặng đầu.',
+      detailSpecs: [
+        { label: 'Kiểu dáng', value: 'Nhét tai (In-Ear)' },
+        { label: 'Driver', value: '14mm Dynamic' },
+        { label: 'Kết nối', value: 'Jack 3.5mm gập 90°' },
+        { label: 'Trọng lượng', value: '~21.2g' },
+        { label: 'Bảo hành', value: '24 tháng chính hãng' }
+      ],
+      keyMetrics: [
+        { value: '14mm', label: 'Driver Dynamic' },
+        { value: '21g', label: 'Siêu nhẹ thoải mái' },
+        { value: '3.5mm', label: 'Jack gập 90°' }
+      ],
+      relatedIds: ['hs-01', 'hs-04', 'hs-05', 'hs-03']
+    },
+    {
+      id: 'hs-03',
+      category: 'headset',
+      categoryName: 'Tai Nghe',
+      categoryUrl: 'headphonescategory.html',
+      formType: 'over-ear',
+      connection: 'wireless',
+      name: 'Razer BlackShark V3 X HyperSpeed – Honkai: Star Rail',
+      brand: 'Razer',
+      subtitle: 'Tai nghe không dây phiên bản Silver Wolf siêu nhẹ 270g, TriForce 50mm & Pin 70h',
+      price: 4090000,
+      oldPrice: null,
+      rating: '5.0',
+      reviewCount: 18,
+      isNew: true,
+      badge: 'Limited',
+      badgeType: 'new',
+      specBadge: '270g · 70h Pin',
+      specs: ['TriForce 50mm Gen-2', '3 chế độ kết nối', 'Silver Wolf Edition'],
+      stock: 5,
+      status: 'Sẵn hàng',
+      image: 'product/headphone/Razer/Razer Blackshark V3 X HyperSpeed/razer-blackshark-v3-x-hyperspeed-honkai-star-rail-edition-1267109842.avif',
+      colors: [
+        {
+          label: 'Silver Wolf',
+          hex: '#7c3aed',
+          img: 'product/headphone/Razer/Razer Blackshark V3 X HyperSpeed/razer-blackshark-v3-x-hyperspeed-honkai-star-rail-edition-1267109842.avif'
+        }
+      ],
+      gallery: [
+        'product/headphone/Razer/Razer Blackshark V3 X HyperSpeed/razer-blackshark-v3-x-hyperspeed-honkai-star-rail-edition-1267109842.avif',
+        'product/headphone/Razer/Razer Blackshark V3 X HyperSpeed/razer-blackshark-v3-x-hyperspeed-honkai-star-rail-edition-1267109843.avif',
+        'product/headphone/Razer/Razer Blackshark V3 X HyperSpeed/razer-blackshark-v3-x-hyperspeed-honkai-star-rail-edition-1267109844.avif',
+        'product/headphone/Razer/Razer Blackshark V3 X HyperSpeed/razer-blackshark-v3-x-hyperspeed-honkai-star-rail-edition-1267109845.avif'
+      ],
+      highlights: [
+        'Phiên bản giới hạn hợp tác Honkai: Star Rail chủ đề Silver Wolf với giọng thoại khởi động độc quyền',
+        'Driver Razer TriForce 50mm Gen-2 định vị âm thanh chuẩn xác và hỗ trợ 7.1 Surround',
+        '3 chế độ kết nối: HyperSpeed Wireless 2.4GHz, Bluetooth 5.3 và cáp USB',
+        'Trọng lượng nhẹ chỉ 270g cùng thời lượng pin lên đến 70 giờ'
+      ],
+      tagline: 'Phiên bản giới hạn Silver Wolf chuẩn Esports',
+      taglineDesc: 'Kết hợp thiết kế độc quyền Honkai: Star Rail cùng hiệu năng không dây độ trễ thấp Razer HyperSpeed.',
+      detailSpecs: [
+        { label: 'Kiểu dáng', value: 'Chụp tai không dây (Over-Ear)' },
+        { label: 'Driver', value: 'Razer TriForce 50mm Gen-2' },
+        { label: 'Kết nối', value: '2.4GHz HyperSpeed / Bluetooth 5.3 / USB' },
+        { label: 'Trọng lượng', value: '270g' },
+        { label: 'Thời lượng pin', value: 'Lên đến 70 giờ' },
+        { label: 'Bảo hành', value: '24 tháng chính hãng' }
+      ],
+      keyMetrics: [
+        { value: '270g', label: 'Siêu nhẹ không dây' },
+        { value: '70h', label: 'Pin bền bỉ' },
+        { value: '50mm', label: 'TriForce Gen-2' }
+      ],
+      relatedIds: ['hs-01', 'hs-04', 'hs-05', 'mouse-02']
+    },
+    {
+      id: 'hs-04',
+      category: 'headset',
+      categoryName: 'Tai Nghe',
+      categoryUrl: 'headphonescategory.html',
+      formType: 'in-ear',
+      connection: 'wired',
+      name: 'WLmouse HUAN IEM',
+      brand: 'WLmouse',
+      subtitle: 'Tai nghe In-Ear 9 Driver Hybrid (1DD + 8BA), khung Magie CNC & Boom Mic ENC',
+      price: 4990000,
+      oldPrice: null,
+      rating: '5.0',
+      reviewCount: 12,
+      isNew: true,
+      badge: '9 Drivers',
+      badgeType: 'new',
+      specBadge: 'IEM · 9 Driver',
+      specs: ['1DD + 8BA', 'Khung Magie CNC', 'Web EQ · Boom Mic'],
+      stock: 7,
+      status: 'Sẵn hàng',
+      image: 'product/headphone/WL/Wlmouse HUAN IEM/wlmouse-huan-iem-tai-nghe-in-ear-ch-i-game-co-mic-9-driver-1213248768.avif',
+      colors: [
+        {
+          label: 'Tiêu chuẩn',
+          hex: '#334155',
+          img: 'product/headphone/WL/Wlmouse HUAN IEM/wlmouse-huan-iem-tai-nghe-in-ear-ch-i-game-co-mic-9-driver-1213248768.avif'
+        }
+      ],
+      gallery: [
+        'product/headphone/WL/Wlmouse HUAN IEM/wlmouse-huan-iem-tai-nghe-in-ear-ch-i-game-co-mic-9-driver-1213248768.avif',
+        'product/headphone/WL/Wlmouse HUAN IEM/wlmouse-huan-iem-tai-nghe-in-ear-ch-i-game-co-mic-9-driver-1213248769.avif',
+        'product/headphone/WL/Wlmouse HUAN IEM/wlmouse-huan-iem-tai-nghe-in-ear-ch-i-game-co-mic-9-driver-1213248770.avif',
+        'product/headphone/WL/Wlmouse HUAN IEM/wlmouse-huan-iem-tai-nghe-in-ear-ch-i-game-co-mic-9-driver-1213251568.avif'
+      ],
+      highlights: [
+        'Cấu hình 9 Driver Hybrid (1 Dynamic 8mm + 8 Balanced Armature) tách bạch 3 dải âm',
+        'Khung hợp kim Magiê CNC siêu nhẹ kết hợp vật liệu composite khắc laser',
+        'Đi kèm 2 dây: cáp 6N OCC analog và cáp USB-C DSP tích hợp DAC + Boom Mic lọc ồn ENC',
+        'Hỗ trợ tinh chỉnh EQ cho từng tựa game trực tiếp trên trình duyệt web'
+      ],
+      tagline: '9 Driver Hybrid cho âm thanh Hi-Fi & Gaming đỉnh cao',
+      taglineDesc: 'WLmouse HUAN IEM tái tạo chi tiết từng tiếng bước chân nhỏ nhất đồng thời mang lại chất âm nghe nhạc giàu cảm xúc.',
+      detailSpecs: [
+        { label: 'Kiểu dáng', value: 'In-Ear Monitor (IEM) 2-pin 0.78mm' },
+        { label: 'Cấu hình Driver', value: '9 Drivers (1DD 8mm + 8BA)' },
+        { label: 'Trở kháng / Độ nhạy', value: '14Ω / 108dB' },
+        { label: 'Kết nối', value: 'Cáp 6N OCC & USB-C DSP (kèm Boom Mic ENC)' },
+        { label: 'Bảo hành', value: '12 tháng chính hãng' }
+      ],
+      keyMetrics: [
+        { value: '9 Driver', label: '1DD + 8BA Hybrid' },
+        { value: 'Magie CNC', label: 'Vỏ siêu nhẹ' },
+        { value: 'Web EQ', label: 'Tùy chỉnh qua DSP' }
+      ],
+      relatedIds: ['hs-05', 'hs-02', 'hs-01', 'mouse-04']
+    },
+    {
+      id: 'hs-05',
+      category: 'headset',
+      categoryName: 'Tai Nghe',
+      categoryUrl: 'headphonescategory.html',
+      formType: 'in-ear',
+      connection: 'wired',
+      name: 'WLmouse YU 羽 IEM',
+      brand: 'WLmouse',
+      subtitle: 'Tai nghe In-Ear 4 công nghệ Driver (DD+BA+Planar+Piezo), mic tháo rời & Web EQ',
+      price: 3790000,
+      oldPrice: null,
+      rating: '5.0',
+      reviewCount: 15,
+      isNew: true,
+      badge: '4-Way Hybrid',
+      badgeType: 'new',
+      specBadge: 'IEM · 4 Driver',
+      specs: ['DD+BA+Planar+Piezo', 'Mic tháo rời', 'Web EQ'],
+      stock: 9,
+      status: 'Sẵn hàng',
+      image: 'product/headphone/WL/WLmouse YU 羽 IEM/wlmouse-yu-iem-tai-nghe-in-ear-ch-i-game-co-mic-thao-r-i-4-driver-1265028038.avif',
+      colors: [
+        {
+          label: 'Tiêu chuẩn',
+          hex: '#8b5cf6',
+          img: 'product/headphone/WL/WLmouse YU 羽 IEM/wlmouse-yu-iem-tai-nghe-in-ear-ch-i-game-co-mic-thao-r-i-4-driver-1265028038.avif'
+        }
+      ],
+      gallery: [
+        'product/headphone/WL/WLmouse YU 羽 IEM/wlmouse-yu-iem-tai-nghe-in-ear-ch-i-game-co-mic-thao-r-i-4-driver-1265028038.avif',
+        'product/headphone/WL/WLmouse YU 羽 IEM/wlmouse-yu-iem-tai-nghe-in-ear-ch-i-game-co-mic-thao-r-i-4-driver-1265028039.avif',
+        'product/headphone/WL/WLmouse YU 羽 IEM/wlmouse-yu-iem-tai-nghe-in-ear-ch-i-game-co-mic-thao-r-i-4-driver-1265028040.avif',
+        'product/headphone/WL/WLmouse YU 羽 IEM/wlmouse-yu-iem-tai-nghe-in-ear-ch-i-game-co-mic-thao-r-i-4-driver-1265028041.avif'
+      ],
+      highlights: [
+        'Kết hợp 4 công nghệ driver: 1 Dynamic 9mm + 1 BA + 1 Planar Magnetic + 1 Piezo gốm',
+        'Faceplate kim loại CNC họa tiết lông vũ tinh xảo cùng housing resin y tế ôm tai',
+        'Tặng kèm 2 dây: cáp đồng OFC mạ bạc (3.5mm/4.4mm) và cáp USB-C DSP kèm mic rời',
+        'Tinh chỉnh EQ trực tiếp trên trình duyệt web tối ưu cho FPS, MOBA và nghe nhạc'
+      ],
+      tagline: '4 công nghệ Driver hòa quyện trong thiết kế lông vũ',
+      taglineDesc: 'WLmouse YU 羽 IEM cân bằng hoàn hảo giữa nhu cầu nghe nhạc Hi-Fi chi tiết và định vị âm thanh trong game.',
+      detailSpecs: [
+        { label: 'Kiểu dáng', value: 'In-Ear Monitor (IEM) 2-pin 0.78mm' },
+        { label: 'Cấu hình Driver', value: '4-Way Hybrid (DD + BA + Planar + Piezo)' },
+        { label: 'Kết nối', value: '3.5mm / 4.4mm Analog & USB-C DSP' },
+        { label: 'Micro', value: 'Boom Mic tháo rời chống ồn' },
+        { label: 'Bảo hành', value: '12 tháng chính hãng' }
+      ],
+      keyMetrics: [
+        { value: '4-Way', label: 'DD+BA+Planar+Piezo' },
+        { value: '3.5 / 4.4', label: 'Jack chuyển đổi' },
+        { value: 'Web EQ', label: 'Tùy chỉnh qua DSP' }
+      ],
+      relatedIds: ['hs-04', 'hs-02', 'hs-01', 'mouse-04']
     }
   ];
 

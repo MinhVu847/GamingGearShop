@@ -170,10 +170,10 @@
 
   const CATEGORY_META = {
     mouse: { name: 'Chuột Gaming', url: 'mousecategory.html' },
-    keyboard: { name: 'Bàn phím', url: 'index.html' },
-    mousepad: { name: 'Lót chuột', url: 'index.html' },
-    headset: { name: 'Tai nghe', url: 'index.html' },
-    accessory: { name: 'Phụ kiện', url: 'index.html' }
+    keyboard: { name: 'Bàn phím', url: 'keyboardcategory.html' },
+    mousepad: { name: 'Lót chuột', url: 'mousepadcategory.html' },
+    headset: { name: 'Tai nghe', url: 'headphonescategory.html' },
+    accessory: { name: 'Phụ kiện', url: 'mouseAccessorycategory.html' }
   };
 
   let toastTimer = null;
