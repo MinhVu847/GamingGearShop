@@ -4,8 +4,7 @@
  * Tính năng:
  * - Quản lý giỏ hàng (thêm, sửa, xoá, lưu LocalStorage)
  * - Tự động tính tiền, áp mã giảm giá (Voucher)
- * - Modal thanh toán thông minh với tính năng "⚡ Điền nhanh thông tin test"
- * - 3 Phương thức thanh toán giả lập: COD, Quét mã QR VietQR (đếm ngược), Thẻ ATM/Visa test
+ * - 3 Phương thức thanh toán giả lập: COD, Quét mã QR VietQR (đếm ngược), Thẻ ATM/Visa test  
  * - Modal Đặt hàng thành công kèm hiệu ứng Confetti, âm thanh Ting Ting (Web Audio API)
  * - Tích điểm EXP & Lịch sử đơn hàng
  */

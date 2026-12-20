@@ -1,6 +1,5 @@
 /**
  * LOGIC RENDER TRANG CHI TIẾT SẢN PHẨM - PHONG CÁCH XANH (WORLDGEAR)
- * File: js/product-detail.js
  * Đọc ?id=... từ URL, lấy dữ liệu từ js/product.js và render ra product-detail.html
  */
 

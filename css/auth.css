@@ -1,9 +1,6 @@
-/* ============================================================
-   AUTH CSS - ĐĂNG NHẬP, ĐĂNG KÝ & USER DROPDOWN (TÔNG SÁNG)
-   File: css/auth.css
-   ============================================================ */
-
-/* Reset & Nền tổng thể trang Auth (Tông sáng hiện đại) */
+/* 
+   AUTH CSS - ĐĂNG NHẬP, ĐĂNG KÝ & USER DROPDOWN
+*/
 .auth-page-body {
   margin: 0;
   padding: 0;

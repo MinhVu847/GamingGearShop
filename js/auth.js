@@ -1,9 +1,7 @@
 /**
  * HỆ THỐNG XÁC THỰC VÀ PHÂN QUYỀN (USER / ADMIN)
- * File: js/auth.js
  * Quản lý: Đăng ký, Đăng nhập, Phiên làm việc (LocalStorage), Cập nhật Header
  */
-
 (function () {
   'use strict';
 
