@@ -224,6 +224,10 @@
     if (viewOrdersBtn) {
       viewOrdersBtn.onclick = () => {
         dropdown.classList.remove('active');
+        if (window.PCX_ORDERS && typeof window.PCX_ORDERS.openHistoryModal === 'function') {
+          window.PCX_ORDERS.openHistoryModal();
+          return;
+        }
         const historyModal = document.getElementById('pcxHistoryModal');
         if (historyModal) {
           historyModal.classList.add('active');

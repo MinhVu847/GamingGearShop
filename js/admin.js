@@ -190,6 +190,10 @@
     }
   }
 
+  function saveJSON(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
+  }
+
   function getArticles() {
     try {
       const raw = localStorage.getItem(STORAGE_KEYS.ARTICLES);
@@ -1150,6 +1154,7 @@
     const userEmail = String(user.email || '').trim().toLowerCase();
     const userPhone = String(user.phone || '').trim();
     const matchedOrders = orders.filter((ord) => {
+      if (user.id && ord.userId && ord.userId === user.id) return true;
       const ordEmail = String(ord.customer?.email || '').trim().toLowerCase();
       const ordPhone = String(ord.customer?.phone || '').trim();
       if (userEmail && ordEmail && ordEmail === userEmail) return true;

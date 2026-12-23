@@ -606,8 +606,10 @@
         'card': 'Thẻ ATM / Visa Online (Đã thanh toán)'
       };
 
+      const currentUser = window.PCX_AUTH?.getCurrentUser ? window.PCX_AUTH.getCurrentUser() : null;
       const newOrder = {
         id: orderId,
+        userId: currentUser?.id || null,
         date: orderDate,
         customer: { name, phone, email, address, note },
         items: [...cart],
@@ -739,11 +741,25 @@
     showToast(`Cảm ơn bạn! Đơn hàng ${orderId} đã hoàn thành.`, 'success');
   }
 
+  function isOrderOwnedByUser(ord, user) {
+    if (!user) return true;
+    if (user.id && ord.userId && ord.userId === user.id) return true;
+    const userEmail = String(user.email || '').trim().toLowerCase();
+    const userPhone = String(user.phone || '').trim();
+    const ordEmail = String(ord.customer?.email || '').trim().toLowerCase();
+    const ordPhone = String(ord.customer?.phone || '').trim();
+    if (userEmail && ordEmail && ordEmail === userEmail) return true;
+    if (!ordEmail && userPhone && ordPhone && ordPhone === userPhone) return true;
+    return false;
+  }
+
   // ===================== RENDER LỊCH SỬ ĐƠN HÀNG =====================
   function renderOrderHistory() {
     const list = document.getElementById('pcxOrderHistoryList');
     const empty = document.getElementById('pcxHistoryEmpty');
-    const orders = loadOrders();
+    const currentUser = window.PCX_AUTH?.getCurrentUser ? window.PCX_AUTH.getCurrentUser() : null;
+    const allOrders = loadOrders();
+    const orders = currentUser ? allOrders.filter(ord => isOrderOwnedByUser(ord, currentUser)) : allOrders;
 
     if (!list) return;
 
@@ -1247,8 +1263,14 @@
     const clearHistBtn = document.getElementById('pcxBtnClearHistory');
     if (clearHistBtn) {
       clearHistBtn.addEventListener('click', () => {
-        if (confirm('Bạn có chắc chắn muốn xoá toàn bộ lịch sử đơn hàng?')) {
-          localStorage.removeItem(STORAGE_KEYS.ORDERS);
+        if (confirm('Bạn có chắc chắn muốn xoá lịch sử đơn hàng của tài khoản này?')) {
+          const currentUser = window.PCX_AUTH?.getCurrentUser ? window.PCX_AUTH.getCurrentUser() : null;
+          if (currentUser) {
+            const remaining = loadOrders().filter(ord => !isOrderOwnedByUser(ord, currentUser));
+            localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(remaining));
+          } else {
+            localStorage.removeItem(STORAGE_KEYS.ORDERS);
+          }
           renderOrderHistory();
           showToast('Đã xoá sạch lịch sử đơn hàng!', 'info');
         }
@@ -1263,5 +1285,13 @@
       }
     });
   }
+
+  window.PCX_ORDERS = {
+    renderOrderHistory,
+    openHistoryModal: () => {
+      renderOrderHistory();
+      openModal('pcxHistoryModal');
+    }
+  };
 
 })();
